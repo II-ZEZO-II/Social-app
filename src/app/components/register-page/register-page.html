@@ -1,0 +1,159 @@
+<div class=" grid md:grid-cols-2 w-full ">
+    <div
+  class="leftSection w-full flex flex-col text-white p-10 bg-center bg-cover"
+  style="background-image: linear-gradient(rgba(20, 71, 230, 0.8), rgba(20, 71, 230, 0.8)),url(images/signup-bg.png);"
+>
+  <!-- Header -->
+  <div class="sectionHeader flex flex-row items-center justify-start gap-2">
+    <div class="icon bg-gray/30 border border-white p-3 rounded-md">
+      <i class="fa-solid fa-s"></i>
+    </div>
+    <p class="iconName text-xl font-bold">
+      {{ 'REGISTER_PAGE.APP_NAME' | translate }}
+    </p>
+  </div>
+
+  <!-- Content -->
+  <div class="sectionContent flex flex-col gap-6">
+    <!-- Title -->
+    <div class="title">
+      <h2 class="text-5xl font-bold max-w-96 capitalize pb-4">
+        {{ 'REGISTER_PAGE.TITLE' | translate }}
+        <span
+          class="bg-linear-to-r from-cyan-300 to-cyan-100 bg-clip-text text-transparent"
+        >
+          {{ 'REGISTER_PAGE.TITLE_HIGHLIGHT' | translate }}
+        </span>
+      </h2>
+      <p>{{ 'REGISTER_PAGE.SUBTITLE' | translate }}</p>
+    </div>
+
+    <!-- Features -->
+    <div class="features grid lg:grid-cols-2 gap-4">
+      <!-- Chat -->
+      <div
+        class="card flex flex-row items-center rounded-xl gap-3 px-4 py-2 border border-white/30 bg-white/20 backdrop-blur-sm hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="icon size-10 flex justify-center items-center p-2 rounded-md bg-green-400/20"
+        >
+          <i class="fa-solid fa-message text-green-400"></i>
+        </div>
+        <div class="iconTitle flex flex-col capitalize">
+          <p>{{ 'REGISTER_PAGE.FEATURES.CHAT_TITLE' | translate }}</p>
+          <p>{{ 'REGISTER_PAGE.FEATURES.CHAT_DESC' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Media -->
+      <div
+        class="card flex flex-row items-center rounded-xl gap-3 px-4 py-2 border border-white/30 bg-white/20 backdrop-blur-sm hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="icon size-10 flex justify-center items-center p-2 rounded-md bg-blue-400/20"
+        >
+          <i class="fa-solid fa-image text-white"></i>
+        </div>
+        <div class="iconTitle flex flex-col capitalize">
+          <p>{{ 'REGISTER_PAGE.FEATURES.MEDIA_TITLE' | translate }}</p>
+          <p>{{ 'REGISTER_PAGE.FEATURES.MEDIA_DESC' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div
+        class="card flex flex-row items-center rounded-xl gap-3 px-4 py-2 border border-white/30 bg-white/20 backdrop-blur-sm hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="icon size-10 flex justify-center items-center p-2 rounded-md bg-pink-500/20"
+        >
+          <i class="fa-solid fa-bell text-pink-200"></i>
+        </div>
+        <div class="iconTitle flex flex-col capitalize">
+          <p>{{ 'REGISTER_PAGE.FEATURES.ALERTS_TITLE' | translate }}</p>
+          <p>{{ 'REGISTER_PAGE.FEATURES.ALERTS_DESC' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Communities -->
+      <div
+        class="card flex flex-row items-center rounded-xl gap-3 px-4 py-2 border border-white/30 bg-white/20 backdrop-blur-sm hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="icon size-10 flex justify-center items-center p-2 rounded-md bg-green-400/20"
+        >
+          <i class="fa-solid fa-users text-green-400"></i>
+        </div>
+        <div class="iconTitle flex flex-col capitalize">
+          <p>{{ 'REGISTER_PAGE.FEATURES.COMMUNITIES_TITLE' | translate }}</p>
+          <p>{{ 'REGISTER_PAGE.FEATURES.COMMUNITIES_DESC' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="labels flex flex-row gap-5 items-center justify-start">
+      <div class="label flex flex-col items-center gap-1 text-white">
+        <div class="icon font-bold text-2xl">
+          <i class="fa-solid fa-users text-lg"></i> 2M+
+        </div>
+        <div class="iconTitle capitalize font-semibold">
+          {{ 'REGISTER_PAGE.STATS.USERS' | translate }}
+        </div>
+      </div>
+
+      <div class="label flex flex-col items-center gap-1 text-white">
+        <div class="icon font-bold text-2xl">
+          <i class="fa-solid fa-heart text-lg"></i> 10M+
+        </div>
+        <div class="iconTitle capitalize font-semibold">
+          {{ 'REGISTER_PAGE.STATS.POSTS' | translate }}
+        </div>
+      </div>
+
+      <div class="label flex flex-col items-center gap-1 text-white">
+        <div class="icon font-bold text-2xl">
+          <i class="fa-solid fa-message text-lg"></i> 50M+
+        </div>
+        <div class="iconTitle capitalize font-semibold">
+          {{ 'REGISTER_PAGE.STATS.MESSAGES' | translate }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review -->
+  <div
+    class="review flex flex-col gap-3 bg-white/20 border border-white/30 backdrop-blur-sm rounded-xl p-4 hover:bg-white/25 duration-200"
+  >
+    <div class="rating flex flex-row gap-1">
+      <i class="fa-solid fa-star text-yellow-300"></i>
+      <i class="fa-solid fa-star text-yellow-300"></i>
+      <i class="fa-solid fa-star text-yellow-300"></i>
+      <i class="fa-solid fa-star text-yellow-300"></i>
+      <i class="fa-solid fa-star text-yellow-300"></i>
+    </div>
+
+    <div class="comment italic text-lg">
+      {{ 'REGISTER_PAGE.REVIEW.TEXT' | translate }}
+    </div>
+
+    <div class="user flex flex-row items-center gap-3">
+      <div class="userImg">
+        <img src="images/alex-avatar.png" class="size-12 rounded-full" />
+      </div>
+      <div class="userInfo flex flex-col">
+        <p class="italic">
+          {{ 'REGISTER_PAGE.REVIEW.NAME' | translate }}
+        </p>
+        <p class="text-gray-300 text-sm">
+          {{ 'REGISTER_PAGE.REVIEW.JOB' | translate }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="rightSection py-12 min-h-screen bg-gray-100 dark:bg-gray-700 flex flex-col justify-center">
+        <router-outlet></router-outlet>
+    </div>
+</div>

@@ -1,0 +1,123 @@
+<div
+  class="suggestionBox flex flex-col gap-3 bg-white border border-slate-200 p-3 rounded-lg dark:bg-gray-400"
+>
+  <div class="boxHeader flex flex-row items-center justify-between">
+    <div class="title flex flex-row gap-2 items-center">
+      <i class="fa-solid fa-user-group text-blue-400"></i>
+      <span class="text-black font-bold capitalize dark:text-white">
+        {{ 'SUGGESTED_FRIENDS.TITLE' | translate }}
+      </span>
+    </div>
+    <div class="counter py-0.5 px-2 rounded-3xl bg-gray-300 flex items-center">
+      <span class="text-gray-600">{{ SuggestedFriend.length }}</span>
+    </div>
+  </div>
+
+  <div class="boxSearch">
+    <form class="max-w-md mx-auto">
+      <label
+        for="search"
+        class="block mb-2.5 text-sm font-medium text-heading sr-only"
+      >
+        {{ 'SUGGESTED_FRIENDS.SEARCH' | translate }}
+      </label>
+      <div class="relative">
+        <div
+          class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+        >
+          <svg
+            class="w-4 h-4 text-body"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="2"
+              d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+            />
+          </svg>
+        </div>
+        <input
+          type="search"
+          class="block w-full p-1 ps-9 bg-gray-100/50 border border-slate-200 text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+          placeholder="{{ 'SUGGESTED_FRIENDS.SEARCH' | translate }}"
+        />
+      </div>
+    </form>
+  </div>
+
+  <div class="boxCards flex flex-col gap-2 items-center">
+    @if (loadingFriends) {
+      <div class="flex items-center justify-center p-3 text-5xl text-blue-400">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+      </div>
+    } @else {
+      @for (items of SuggestedFriend; track items) {
+        <div
+          class="card flex flex-col gap-2 w-full rounded-xl border border-slate-200 p-2 dark:bg-slate-200"
+        >
+          <div class="user flex flex-row items-center justify-between">
+            <button
+              (click)="viewUser(items._id)"
+              class="flex flex-row items-center gap-2 rounded-xl p-1 hover:bg-slate-50 cursor-pointer"
+            >
+              <img
+                [src]="items.photo"
+                class="size-10 rounded-full object-cover"
+                alt=""
+              />
+              <div class="name flex flex-col text-left">
+                <p class="text-sm font-bold text-black">{{ items.name }}</p>
+                <p class="text-xs text-gray-400">{{ items.username }}</p>
+              </div>
+            </button>
+
+            <button
+              (click)="followFriends(items._id)"
+              class="flex flex-row items-center gap-2 p-1.5 rounded-lg text-xs bg-blue-100 dark:bg-blue-200 text-blue-500 hover:bg-blue-200 dark:hover:bg-blue-300 cursor-pointer"
+            >
+              <p>
+                @if (following === items._id) {
+                  {{ 'SUGGESTED_FRIENDS.FOLLOWING' | translate }}
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                } @else {
+                  <i class="fa-solid fa-user-plus"></i>
+                  {{ 'SUGGESTED_FRIENDS.FOLLOW' | translate }}
+                }
+              </p>
+            </button>
+          </div>
+
+          <div class="tags flex flex-col lg:flex-row gap-2">
+            <div class="Tag bg-slate-200 dark:bg-slate-300 text-slate-500 w-fit py-0.5 px-2 rounded-xl text-xs">
+              <span>{{ items.followersCount }} {{ 'SUGGESTED_FRIENDS.FOLLOWERS' | translate }}</span>
+            </div>
+
+            @if (items.mutualFollowersCount > 0) {
+              <div class="Tag bg-blue-200 text-blue-500 w-fit py-0.5 px-2 rounded-xl text-xs">
+                <span>{{ items.mutualFollowersCount }} {{ 'SUGGESTED_FRIENDS.MUTUAL' | translate }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <button
+    (click)="getMoreFriends(5)"
+    class="viewMoreBtn w-full rounded-xl py-1 bg-slate-200/30 dark:bg-slate-200 hover:bg-slate-200/60 border border-slate-200 text-gray-600 font-bold capitalize cursor-pointer"
+  >
+    @if (gettingMore) {
+      {{ 'SUGGESTED_FRIENDS.LOADING_MORE' | translate }}
+      <i class="fa-solid fa-spinner fa-spin"></i>
+    } @else {
+      {{ 'SUGGESTED_FRIENDS.VIEW_MORE' | translate }}
+    }
+  </button>
+</div>

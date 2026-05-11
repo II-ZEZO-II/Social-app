@@ -1,0 +1,130 @@
+<div class="mt-19">
+  <div class="container bg-white dark:bg-gray-400 mx-auto max-w-7xl rounded-xl flex flex-col">
+    <div class="upperSection p-5">
+      <div class="title flex sm:flex-row flex-col gap-3 justify-between">
+        <div>
+          <p class="text-xl font-black text-slate-800 dark:text-white sm:text-2xl">
+            {{ 'NOTIFICATIONS.TITLE' | translate }}
+          </p>
+          <p class="mt-1 text-sm text-slate-500">
+            {{ 'NOTIFICATIONS.DESCRIPTION' | translate }}
+          </p>
+        </div>
+        <button
+          (click)="markAllNotifications()"
+          [disabled]="unreadCount === 0"
+          class="cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        >
+          @if(markAll){
+            <i class="fa-solid fa-spin fa-spinner"></i> {{ 'NOTIFICATIONS.MARKING_ALL' | translate }}
+          }@else{
+            <i class="fa-solid fa-check"></i> {{ 'NOTIFICATIONS.MARK_ALL_AS_READ' | translate }}
+          }
+        </button>
+      </div>
+
+      <div class="indicators mt-4 grid grid-cols-2 gap-2 sm:flex sm:items-center">
+        <button
+          (click)="changeFilter('all')"
+          [ngClass]="filter === 'all' ? `bg-blue-500 text-white` : `bg-slate-100 text-slate-700 hover:bg-slate-200`"
+          class="cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold transition "
+        >
+          {{ 'NOTIFICATIONS.FILTER.ALL' | translate }}
+        </button>
+        <button
+          (click)="changeFilter('unread')"
+          [ngClass]="filter === 'unread' ? `bg-blue-500 text-white` : `bg-slate-100 text-slate-700 hover:bg-slate-200`"
+          class="cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold transition "
+        >
+          {{ 'NOTIFICATIONS.FILTER.UNREAD' | translate }}
+          <span class="rounded-full px-2 py-0.5 text-xs bg-white text-blue-500">
+            {{ unreadCount }}
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="notificationsSection border-t border-slate-500 px-5 py-7 flex flex-col gap-3">
+      
+      @if(loader){
+        <div class="mx-auto w-full max-w-sm rounded-md border border-slate-300 p-4">
+          <div class="flex animate-pulse space-x-4">
+            <div class="size-10 rounded-full bg-gray-200"></div>
+            <div class="flex-1 space-y-6 py-1">
+              <div class="h-2 rounded bg-gray-200"></div>
+              <div class="space-y-3">
+                <div class="grid grid-cols-3 gap-4">
+                  <div class="col-span-2 h-2 rounded bg-gray-200"></div>
+                  <div class="col-span-1 h-2 rounded bg-gray-200"></div>
+                </div>
+                <div class="h-2 rounded bg-gray-200"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }@else if(notifications.length > 0){
+        @for(item of notifications; track item){
+          <div [ngClass]="item.isRead ? 'bg-white' : 'bg-blue-50'" class="notification border border-slate-200 p-3 rounded-xl flex flex-row justify-between">
+            <div class="left flex flex-row gap-3.5">
+              <div class="user flex flex-col items-end">
+                <img [src]="item.actor.photo" class="size-12 rounded-full object-cover" alt="">
+                <div class="bg-white rounded-full size-7 flex items-center justify-center mt-0.5">
+                  @if(item.type === 'comment_post'){
+                    <i class="fa-regular fa-comment text-blue-500 text-sm"></i>
+                  }@else if(item.type === 'share_post'){
+                    <i class="fa-solid fa-retweet text-green-500 text-sm"></i>
+                  }@else{
+                    <i class="fa-regular fa-heart text-red-500 text-sm"></i>
+                  }
+                </div>
+              </div>
+              <div class="userInfo flex flex-col">
+                <p class="font-bold text-sm">
+                  {{ item.actor.name }}
+                  <span class="font-normal">
+                    @if(item.type === 'comment_post'){
+                      {{ 'NOTIFICATIONS.ACTIONS.COMMENTED' | translate }}
+                    }@else if(item.type === 'share_post'){
+                      {{ 'NOTIFICATIONS.ACTIONS.SHARED' | translate }}
+                    }@else{
+                      {{ 'NOTIFICATIONS.ACTIONS.LIKED' | translate }}
+                    }
+                  </span>
+                </p>
+                <p class="text-sm">{{ item.entity.body }}</p>
+
+                @if(item.isRead){
+                  <div class="mt-3 text-xs text-green-500">
+                    <i class="fa-solid fa-check"></i> {{ 'NOTIFICATIONS.READ' | translate }}
+                  </div>
+                }@else{
+                  @if(marking === item._id){
+                    <div class="mt-3 text-xs text-green-500">
+                      <i class="fa-solid fa-spin fa-spinner"></i> {{ 'NOTIFICATIONS.MARKING_ALL' | translate }}
+                    </div>
+                  }@else{
+                    <button (click)="marknotification(item)" class="mt-3 cursor-pointer text-xs inline-flex items-center gap-1.5 bg-white text-blue-500 rounded-md px-2 py-0.5 w-fit font-bold capitalize hover:bg-blue-300/40 duration-200">
+                      <i class="fa-solid fa-check text-xs"></i> {{ 'NOTIFICATIONS.MARK_AS_READ' | translate }}
+                    </button>
+                  }
+                }
+              </div>
+            </div>
+            <div class="right flex flex-row gap-3 items-start">
+              <p class="text-sm text-slate-500">{{ formatTime(item.createdAt) }}</p>
+              @if(!item.isRead){
+                <span class="-mt-1">
+                  <i class="fa-solid fa-circle text-[5px] text-blue-500"></i>
+                </span>
+              }
+            </div>
+          </div>
+        }
+      }@else{
+        <div class="p-5 rounded-xl bg-slate-50 text-slate-500 border border-slate-100 text-center capitalize">
+          {{ 'NOTIFICATIONS.NO_NOTIFICATIONS' | translate }}
+        </div>
+      }
+    </div>
+  </div>
+</div>

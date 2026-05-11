@@ -1,0 +1,821 @@
+<app-nav-bar></app-nav-bar>
+<div class="mx-auto max-w-7xl px-3 py-3.5 mt-25">
+  @if (loadingProfile) {
+    <div class="flex items-center justify-center mt-50">
+      <i class="fa-solid fa-spinner fa-spin text-7xl text-slate-500"></i>
+    </div>
+  } @else {
+    <div
+      class="userInfo overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,.06)] sm:rounded-[28px]"
+    >
+      @if (userData.user.cover) {
+        <div class="userBackground relative h-44 sm:h-52 lg:h-60 group">
+          <img
+            [src]="userData.user.cover"
+            class="object-cover size-full"
+            alt=""
+          />
+          <div class="buttons absolute top-5 right-5 flex flex-row gap-3">
+            <button
+              (click)="openCover(userData.user.cover)"
+              class="cursor-pointer rounded-full px-3 py-1 bg-black/40 text-white hover:bg-black/70 opacity-0 group-hover:opacity-100 duration-300"
+            >
+              <i class="fa-solid fa-maximize"></i>
+              {{ "USER_PROFILE.VIEW_COVER" | translate }}
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div
+          class="userBackground relative h-44 sm:h-52 lg:h-60 bg-linear-to-r from-blue-950 to-blue-700 group"
+        ></div>
+      }
+      <div
+        class="userDetails bg-white dark:bg-gray-500 px-3 pb-5 sm:px-8 sm:pb-6"
+      >
+        <div
+          class="box rounded-3xl border border-white/60 bg-white/92 dark:bg-gray-400 p-5 relative -mt-12 backdrop-blur-xl sm:p-7"
+        >
+          <div
+            class="topSection flex flex-col lg:flex-row justify-between items-center"
+          >
+            <div class="userInfo flex flex-row gap-2 items-center">
+              <div class="avatar relative cursor-pointer">
+                <img
+                  [src]="userData.user.photo"
+                  class="size-28 rounded-full border-4 border-white object-cover shadow-md ring-2 ring-[#dbeafe]"
+                  alt=""
+                />
+              </div>
+              <div class="avatarInfo flex flex-col">
+                <p
+                  class="truncate text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl"
+                >
+                  {{ userData.user.name }}
+                </p>
+                <p class="mt-1 text-lg font-semibold text-slate-500 sm:text-xl">
+                  @{{ userData.user.username }}
+                </p>
+                <div
+                  class="w-fit mt-3 inline-flex items-center gap-2 rounded-full border border-[#d7e7ff] bg-[#eef6ff] px-3 py-1 text-xs font-bold text-[#0b57d0]"
+                >
+                  <i class="fa-regular fa-user text-xs"></i>
+                  {{ "USER_PROFILE.MEMBER" | translate }}
+                </div>
+              </div>
+            </div>
+            <div class="actionBtn">
+              @if (userData.isFollowing) {
+                <button
+                  (click)="toggleFollow(userData.user._id)"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-extrabold transition sm:w-auto border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
+                >
+                  @if (following === userData.user._id) {
+                    {{ "USER_PROFILE.UNFOLLOWING" | translate }}
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                  } @else {
+                    <i class="fa-solid fa-check"></i>
+                    {{ "USER_PROFILE.FOLLOWING" | translate }}
+                  }
+                </button>
+              } @else {
+                <button
+                  (click)="toggleFollow(userData.user._id)"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition sm:w-auto bg-[#1877f2] text-white hover:bg-[#166fe5] cursor-pointer"
+                >
+                  @if (following === userData.user._id) {
+                    {{ "USER_PROFILE.FOLLOWING" | translate }}
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                  } @else {
+                    <i class="fa-solid fa-user-plus"></i>
+                    {{ "USER_PROFILE.FOLLOW" | translate }}
+                  }
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (posts.length > 0) {
+      <div class="userPosts mt-10 flex flex-col gap-3">
+        @for (post of posts; track post._id) {
+          <div
+            class="post flex flex-col gap-2 border bg-white dark:bg-gray-400 border-slate-200 rounded-xl"
+          >
+            <div
+              class="postTitle flex flex-row justify-between items-center px-4 pt-4 relative"
+            >
+              <div class="name flex flex-row align-center gap-2">
+                <img
+                  [src]="post.user.photo"
+                  class="size-12 rounded-full"
+                  alt=""
+                />
+                <div class="userDetails flex flex-col">
+                  <a
+                    href=""
+                    class="font-semibold cursor-pointer hover:underline dark:text-white"
+                    >{{ post.user.name }}</a
+                  >
+                  <div
+                    class="flex flex-row items-center gap-1.5 text-xs dark:text-slate-700"
+                  >
+                    <p>@{{ post.user.username }}</p>
+                    <p class="text-slate-500">
+                      <i class="fa-regular fa-calendar"></i
+                      >{{ timeAgo(post.createdAt) }}
+                    </p>
+                    <p>
+                      <i class="fa-solid fa-earth"></i>
+                      {{ "POSTS.PUBLIC" | translate }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <button
+                (click)="toggleDropdown(post._id)"
+                class="options relative text-slate-500 cursor-pointer rounded-full p-0.5 hover:bg-slate-200"
+              >
+                <i class="fa-solid fa-ellipsis"></i>
+                @if (dropDown === post._id) {
+                  <div
+                    class="absolute -inset-x-25 w-48 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50"
+                  >
+                    <button
+                      (click)="savePost(post)"
+                      class="block w-full px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 capitalize cursor-pointer"
+                    >
+                      @if (bookmarking) {
+                        <i
+                          class="fa-solid fa-bookmark fa-fade text-neutral-700"
+                        ></i
+                        >{{ "POSTS.SAVING" | translate }}
+                      } @else {
+                        @if (post.bookmarked) {
+                          <i class="fa-solid fa-bookmark text-red-500"></i
+                          >{{ "POSTS.POST_SAVED" | translate }}
+                        } @else {
+                          <i class="fa-regular fa-bookmark"></i
+                          >{{ "POSTS.SAVE_POST" | translate }}
+                        }
+                      }
+                    </button>
+                  </div>
+                }
+              </button>
+            </div>
+
+            @if (post.sharedPost) {
+              <div
+                class="sharedPost flex flex-col bg-slate-100 dark:bg-gray-300 border border-slate-200 m-3 rounded-lg"
+              >
+                <div class="name flex flex-row align-center gap-2 p-2">
+                  <img
+                    [src]="post.sharedPost.user.photo"
+                    class="size-12 rounded-full"
+                    alt=""
+                  />
+                  <div class="userDetails flex flex-col">
+                    <a
+                      (click)="viewUser(post.sharedPost.user._id)"
+                      class="font-semibold cursor-pointer hover:underline dark:text-white"
+                      >{{ post.sharedPost.user.name }}</a
+                    >
+                    <div
+                      class="flex flex-row items-center gap-1.5 text-xs dark:text-slate-700"
+                    >
+                      <p>@{{ post.sharedPost.user.username }}</p>
+                      <p class="text-slate-500">
+                        <i class="fa-regular fa-calendar"></i
+                        >{{ timeAgo(post.sharedPost.createdAt) }}
+                      </p>
+                      @if (post.sharedPost.privacy === "public") {
+                        <i class="fa-solid fa-earth-americas"></i>
+                        {{ "POSTS.PUBLIC" | translate }}
+                      } @else if (post.sharedPost.privacy === "following") {
+                        <i class="fa-solid fa-user"></i>
+                        {{ "POSTS.FOLLOWERS" | translate }}
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <div class="postBody px-4">
+                  <p>{{ post.sharedPost.body }}</p>
+                </div>
+                <div class="postImage flex flex-col">
+                  <img
+                    [src]="post.sharedPost.image"
+                    class="max-h-140 w-full object-cover"
+                    alt=""
+                  />
+                  <div
+                    class="imgTags flex flex-row items-center justify-between p-1.5"
+                  >
+                    <div class="likes flex flex-row gap-2 items-center text-sm">
+                      <div class="rounded-full bg-blue-500 px-1">
+                        <i class="fa-regular fa-thumbs-up text-white"></i>
+                      </div>
+                      <p class="m-0 text-slate-500">
+                        {{ post.sharedPost.likesCount }}
+                        {{ "POSTS.LIKES" | translate }}
+                      </p>
+                    </div>
+                    <div class="other flex flex-row items-center gap-2">
+                      <div class="shares text-xs text-slate-500">
+                        <i class="fa-solid fa-retweet"></i>
+                        {{ post.sharedPost.sharesCount }}
+                        {{ "POSTS.SHARES" | translate }}
+                      </div>
+                      <div class="comments text-xs text-slate-500">
+                        <i class="fa-regular fa-comment"></i>
+                        {{ post.sharedPost.commentsCount }}
+                        {{ "POSTS.COMMENTS" | translate }}
+                      </div>
+                      <button
+                        (click)="viewDetails(post.sharedPost._id)"
+                        class="rounded-lg text-blue-600 text-xs px-1 py-0.5 hover:bg-blue-200/40 cursor-pointer capitalize"
+                      >
+                        {{ "POSTS.VIEW_ORIGINAL" | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="imgTags flex flex-row items-center justify-between p-1.5"
+              >
+                <div class="likes flex flex-row gap-2 items-center text-sm">
+                  <div class="rounded-full bg-blue-500 px-1">
+                    <i class="fa-regular fa-thumbs-up text-white"></i>
+                  </div>
+                  <p class="m-0 text-slate-500 dark:text-white">
+                    {{ post.likesCount }} {{ "POSTS.LIKES" | translate }}
+                  </p>
+                </div>
+                <div class="other flex flex-row items-center gap-2">
+                  <div class="shares text-xs text-slate-500 dark:text-white">
+                    <i class="fa-solid fa-retweet"></i>
+                    {{ post.sharesCount }} {{ "POSTS.SHARES" | translate }}
+                  </div>
+                  <div class="comments text-xs text-slate-500 dark:text-white">
+                    <i class="fa-regular fa-comment"></i>
+                    {{ post.commentsCount }} {{ "POSTS.COMMENTS" | translate }}
+                  </div>
+                  <button
+                    (click)="viewDetails(post._id)"
+                    class="rounded-lg text-blue-600 text-xs px-1 py-0.5 hover:bg-blue-200/40 cursor-pointer capitalize"
+                  >
+                    {{ "POSTS.VIEW_DETAILS" | translate }}
+                  </button>
+                </div>
+              </div>
+            } @else {
+              <div class="postBody px-4">
+                <p>{{ post.body }}</p>
+              </div>
+              <div class="postImage flex flex-col">
+                <img
+                  [src]="post.image"
+                  class="max-h-140 w-full object-cover"
+                  alt=""
+                />
+                <div
+                  class="imgTags flex flex-row items-center justify-between p-1.5"
+                >
+                  <div class="likes flex flex-row gap-2 items-center text-sm">
+                    <div class="rounded-full bg-blue-500 px-1">
+                      <i class="fa-regular fa-thumbs-up text-white"></i>
+                    </div>
+                    <p class="m-0 text-slate-500 dark:text-white">
+                      {{ post.likesCount }} {{ "POSTS.LIKES" | translate }}
+                    </p>
+                  </div>
+                  <div class="other flex flex-row items-center gap-2">
+                    <div class="shares text-xs text-slate-500 dark:text-white">
+                      <i class="fa-solid fa-retweet"></i>
+                      {{ post.sharesCount }} {{ "POSTS.SHARES" | translate }}
+                    </div>
+                    <div
+                      class="comments text-xs text-slate-500 dark:text-white"
+                    >
+                      <i class="fa-regular fa-comment"></i>
+                      {{ post.commentsCount }}
+                      {{ "POSTS.COMMENTS" | translate }}
+                    </div>
+                    <button
+                      (click)="viewDetails(post._id)"
+                      class="rounded-lg text-blue-600 text-xs px-1 py-0.5 hover:bg-blue-200/40 cursor-pointer capitalize"
+                    >
+                      {{ "POSTS.VIEW_DETAILS" | translate }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+            <div
+              class="postBtns flex flex-row gap-2 p-1 border-t border-slate-200"
+            >
+              <button
+                class="w-full text-gray-800 hover:bg-slate-300/40 rounded-md py-1 cursor-pointer"
+                (click)="likePost(post)"
+                [disabled]="post.liking"
+              >
+                @if (post.liking) {
+                  <i class="fa-solid fa-thumbs-up fa-fade text-neutral-700"></i>
+                } @else {
+                  @if (post.likes.includes(myData._id)) {
+                    <i class="fa-solid text-blue-500 fa-thumbs-up me-2"></i
+                    >{{ "POSTS.LIKED" | translate }}
+                  } @else {
+                    <i class="fa-regular fa-thumbs-up me-2"></i
+                    >{{ "POSTS.LIKE" | translate }}
+                  }
+                }
+              </button>
+              <button
+                (click)="toggleComments(post._id)"
+                class="w-full text-gray-800 hover:bg-slate-300/40 rounded-md py-1 cursor-pointer"
+              >
+                @if (loadingComments === post._id) {
+                  <i class="fa-regular fa-comment fa-fade text-neutral-700"></i>
+                } @else {
+                  <i class="fa-regular fa-comment me-2"></i
+                  >{{ "POSTS.COMMENT" | translate }}
+                }
+              </button>
+              <button
+                (click)="sharePost(post)"
+                [disabled]="sharing === post._id"
+                class="w-full text-gray-800 hover:bg-slate-300/40 rounded-md py-1 cursor-pointer"
+              >
+                @if (sharing === post._id) {
+                  <i class="fa-solid fa-share-nodes fa-fade me-2"></i>
+                } @else {
+                  <i class="fa-solid fa-share-nodes me-2"></i
+                  >{{ "POSTS.SHARE" | translate }}
+                }
+              </button>
+            </div>
+            @if (post.topComment && openComments !== post._id) {
+              <div
+                class="topComment mb-3 mx-3 p-5 rounded-lg bg-slate-100 border border-slate-200 dark:bg-gray-300 flex flex-row gap-3 items-center"
+              >
+                <div class="userAvatar">
+                  <img
+                    [src]="post.topComment.commentCreator.photo"
+                    class="size-10 rounded-full object-cover"
+                    alt=""
+                  />
+                </div>
+                <div
+                  class="userComment flex flex-col bg-white w-full p-1.5 rounded-xl dark:bg-gray-200"
+                >
+                  <p class="text-xs font-bold">
+                    {{ post.topComment.commentCreator.name }}
+                  </p>
+                  <p class="text-sm text-slate-700">
+                    {{ post.topComment.content }}
+                  </p>
+                </div>
+              </div>
+            }
+            @if (openComments === post._id) {
+              <div
+                class="comments bg-slate-100 rounded-b-xl p-3 flex flex-col dark:bg-gray-400"
+              >
+                @for (comment of commentsData; track comment._id) {
+                  <div class="flex flex-col mb-5">
+                    <div
+                      class="comment rounded-lg flex flex-row gap-3 items-center"
+                    >
+                      <div class="userAvatar">
+                        <img
+                          [src]="comment.commentCreator.photo"
+                          class="size-10 rounded-full object-cover"
+                          alt=""
+                        />
+                      </div>
+                      <div
+                        class="userComment w-xs flex flex-col bg-white border border-slate-200 dark:bg-gray-200 p-1.5 rounded-xl relative"
+                      >
+                        <div class="flex justify-between items-start">
+                          <div class="flex-1">
+                            <p class="text-xs font-bold">
+                              {{ comment.commentCreator.name }}
+                            </p>
+                            <div
+                              class="commentData flex flex-row items-center gap-2 text-xs text-slate-700"
+                            >
+                              <p>@{{ comment.commentCreator.username }}</p>
+                              <i class="fa-solid fa-circle text-[3px]"></i>
+                              <p>{{ formatDate(comment.createdAt) }}</p>
+                            </div>
+                          </div>
+                          @if (comment.commentCreator._id === myData._id) {
+                            <button
+                              (click)="toggleCommentDropdown(comment._id)"
+                              class="text-slate-500 relative cursor-pointer rounded-full p-0.5 hover:bg-slate-200"
+                            >
+                              <i class="fa-solid fa-ellipsis"></i>
+                              @if (commentDropdown === comment._id) {
+                                <div
+                                  class="absolute -inset-x-5 top-8 w-32 bg-white border border-slate-200 rounded-lg shadow-lg py-1 z-50"
+                                >
+                                  <button
+                                    (click)="editComment(comment)"
+                                    class="block w-full px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 cursor-pointer"
+                                  >
+                                    <i class="fa-solid fa-pen"></i>
+                                    {{ "POSTS.EDIT" | translate }}
+                                  </button>
+                                  <button
+                                    (click)="deleteComment(post, comment)"
+                                    [class.bg-red-200]="
+                                      deletingCommentId === comment._id
+                                    "
+                                    class="block w-full px-3 py-2 text-sm text-gray-600 hover:bg-red-100 bg-red-50 cursor-pointer"
+                                  >
+                                    @if (deletingCommentId === comment._id) {
+                                      <i
+                                        class="fa-solid fa-trash fa-fade text-red-700"
+                                      ></i>
+                                      {{ "POSTS.DELETING" | translate }}
+                                    } @else {
+                                      <i
+                                        class="fa-solid fa-trash text-red-500"
+                                      ></i>
+                                      {{ "POSTS.DELETE" | translate }}
+                                    }
+                                  </button>
+                                </div>
+                              }
+                            </button>
+                          }
+                        </div>
+                        @if (editingCommentId === comment._id) {
+                          <div class="mt-2">
+                            <textarea
+                              [(ngModel)]="editedCommentContent"
+                              class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                              rows="2"
+                            ></textarea>
+                            <div class="flex gap-2 mt-2">
+                              <button
+                                (click)="updateComment(post, comment)"
+                                [disabled]="updatingCommentId === comment._id"
+                                class="cursor-pointer flex items-center gap-2 rounded-lg bg-blue-500 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-600 disabled:opacity-50"
+                              >
+                                @if (updatingCommentId === comment._id) {
+                                  <i class="fa-solid fa-spinner fa-spin"></i>
+                                  {{ "POSTS.SAVING" | translate }}
+                                } @else {
+                                  {{ "POSTS.SAVE" | translate }}
+                                }
+                              </button>
+                              <button
+                                (click)="cancelEditComment()"
+                                class="cursor-pointer flex items-center gap-2 rounded-lg bg-slate-500 px-3 py-1 text-xs font-semibold text-white hover:bg-slate-600"
+                              >
+                                {{ "POSTS.CANCEL" | translate }}
+                              </button>
+                            </div>
+                          </div>
+                        } @else {
+                          <p
+                            class="text-sm mt-2 wrap-break-word whitespace-normal"
+                          >
+                            {{ comment.content }}
+                          </p>
+                        }
+                      </div>
+                    </div>
+                    <div
+                      class="actions flex flex-row gap-3 text-neutral-500 ms-15"
+                    >
+                      <button
+                        (click)="likeComment(post, comment)"
+                        class="text-sm cursor-pointer hover:underline hover:text-blue-500"
+                      >
+                        @if (likingComment === comment._id) {
+                          <span
+                            >{{ "POSTS.LIKING" | translate }} ({{
+                              comment.likes.length
+                            }})</span
+                          >
+                        } @else {
+                          @if (comment.likes.includes(myData._id)) {
+                            <span class="text-blue-500"
+                              >{{ "POSTS.LIKED" | translate }} ({{
+                                comment.likes.length
+                              }})</span
+                            >
+                          } @else {
+                            <span
+                              >{{ "POSTS.LIKE" | translate }} ({{
+                                comment.likes.length
+                              }})</span
+                            >
+                          }
+                        }
+                      </button>
+                      <button
+                        (click)="toggleReplies(post, comment)"
+                        class="text-sm cursor-pointer hover:underline hover:text-blue-500"
+                      >
+                        @if (comment.repliesCount) {
+                          {{ "POSTS.REPLY" | translate }} ({{
+                            comment.repliesCount
+                          }})
+                        } @else {
+                          {{ "POSTS.REPLY" | translate }}
+                        }
+                      </button>
+                    </div>
+                    @if (openReplies === comment._id) {
+                      @if (loadingReplies === comment._id) {
+                        <p class="text-xs text-gray-500 ms-15">
+                          {{ "POSTS.LOADING" | translate }}
+                        </p>
+                      }
+
+                      @if (repliesData.length) {
+                        <div class="replies flex flex-col gap-3 ms-15 mt-2">
+                          @for (reply of repliesData; track reply._id) {
+                            <div class="flex gap-2 items-start">
+                              <img
+                                [src]="reply.commentCreator.photo"
+                                class="size-8 rounded-full"
+                              />
+
+                              <div
+                                class="bg-white p-2 rounded-xl w-fit relative dark:bg-gray-200"
+                              >
+                                <div class="flex justify-between items-start">
+                                  <div class="flex-1">
+                                    <p class="text-xs font-bold">
+                                      {{ reply.commentCreator.name }}
+                                    </p>
+                                    <p class="text-2xs text-slate-400">
+                                      {{ formatDate(reply.createdAt) }}
+                                    </p>
+                                  </div>
+                                  @if (
+                                    reply.commentCreator._id ===
+                                    userData.user._id
+                                  ) {
+                                    <button
+                                      (click)="toggleReplyDropdown(reply._id)"
+                                      class="text-slate-500 relative cursor-pointer rounded-full p-0.5 hover:bg-slate-200"
+                                    >
+                                      <i class="fa-solid fa-ellipsis"></i>
+                                      @if (replyDropdown === reply._id) {
+                                        <div
+                                          class="absolute -inset-x-5 top-8 w-32 bg-white border border-slate-200 rounded-lg shadow-lg py-1 z-50"
+                                        >
+                                          <button
+                                            (click)="editReply(reply)"
+                                            class="block w-full px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 cursor-pointer"
+                                          >
+                                            <i class="fa-solid fa-pen"></i>
+                                            {{ "POSTS.EDIT" | translate }}
+                                          </button>
+                                          <button
+                                            (click)="
+                                              deleteReply(post, reply, comment)
+                                            "
+                                            [class.bg-red-200]="
+                                              deletingReplyId === reply._id
+                                            "
+                                            class="block w-full px-3 py-2 text-sm text-gray-600 hover:bg-red-100 bg-red-50 cursor-pointer"
+                                          >
+                                            @if (
+                                              deletingReplyId === reply._id
+                                            ) {
+                                              <i
+                                                class="fa-solid fa-trash fa-fade text-red-700"
+                                              ></i>
+                                              {{ "POSTS.DELETING" | translate }}
+                                            } @else {
+                                              <i
+                                                class="fa-solid fa-trash text-red-500"
+                                              ></i>
+                                              {{ "POSTS.DELETE" | translate }}
+                                            }
+                                          </button>
+                                        </div>
+                                      }
+                                    </button>
+                                  }
+                                </div>
+
+                                @if (editingReplyId === reply._id) {
+                                  <div class="mt-2">
+                                    <textarea
+                                      [(ngModel)]="editedReplyContent"
+                                      class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                      rows="2"
+                                    ></textarea>
+                                    <div class="flex gap-2 mt-2">
+                                      <button
+                                        (click)="updateReply(post, reply)"
+                                        [disabled]="
+                                          updatingReplyId === reply._id
+                                        "
+                                        class="cursor-pointer flex items-center gap-2 rounded-lg bg-blue-500 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-600 disabled:opacity-50"
+                                      >
+                                        @if (updatingReplyId === reply._id) {
+                                          <i
+                                            class="fa-solid fa-spinner fa-spin"
+                                          ></i>
+                                          {{ "POSTS.SAVING" | translate }}
+                                        } @else {
+                                          {{ "POSTS.SAVE" | translate }}
+                                        }
+                                      </button>
+                                      <button
+                                        (click)="cancelEditReply()"
+                                        class="cursor-pointer flex items-center gap-2 rounded-lg bg-slate-500 px-3 py-1 text-xs font-semibold text-white hover:bg-slate-600"
+                                      >
+                                        {{ "POSTS.CANCEL" | translate }}
+                                      </button>
+                                    </div>
+                                  </div>
+                                } @else {
+                                  <p class="text-sm">{{ reply.content }}</p>
+                                }
+
+                                <div
+                                  class="flex gap-2 text-xs text-slate-500 mt-3"
+                                >
+                                  <button
+                                    (click)="likeReply(post, reply)"
+                                    class="cursor-pointer hover:underline hover:text-blue-500"
+                                  >
+                                    @if (likingReply === reply._id) {
+                                      {{ "POSTS.LIKING" | translate }} ({{
+                                        reply.likes.length
+                                      }})
+                                    } @else {
+                                      @if (reply.likes.includes(myData._id)) {
+                                        <span class="text-blue-500"
+                                          >{{ "POSTS.LIKED" | translate }} ({{
+                                            reply.likes.length
+                                          }})</span
+                                        >
+                                      } @else {
+                                        <span
+                                          >{{ "POSTS.LIKE" | translate }} ({{
+                                            reply.likes.length
+                                          }})</span
+                                        >
+                                      }
+                                    }
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      }
+                      <div class="flex items-center gap-2 mt-2 ms-15">
+                        <img
+                          [src]="userData.user.photo"
+                          class="size-8 rounded-full object-cover"
+                        />
+
+                        <div
+                          class="flex flex-1 gap-2 bg-white rounded-full px-3 py-1"
+                        >
+                          <input
+                            type="text"
+                            [(ngModel)]="replyTexts[comment._id]"
+                            placeholder="Reply as {{ userData.user.name }}..."
+                            class="flex-1 outline-none text-sm bg-transparent placeholder:text-slate-500"
+                            (keydown.enter)="postReply(post, comment)"
+                          />
+                          <button
+                            (click)="postReply(post, comment)"
+                            [disabled]="
+                              !replyTexts[comment._id]?.trim() ||
+                              replyPosting[comment._id]
+                            "
+                            class="size-10 bg-blue-500 text-white rounded-full hover:bg-blue-600 disabled:opacity-50"
+                          >
+                            <i
+                              *ngIf="!replyPosting[comment._id]"
+                              class="fa-solid fa-paper-plane"
+                            ></i>
+                            <i
+                              *ngIf="replyPosting[comment._id]"
+                              class="fa-solid fa-spinner fa-spin text-sm"
+                            ></i>
+                          </button>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+                @if (hasMoreComments === true) {
+                  <button
+                    (click)="getMoreComments(post._id)"
+                    class="w-fit self-center px-4 py-1 rounded-full cursor-pointer hover:bg-blue-100 hover:text-blue-700 text-blue-500 duration-300"
+                  >
+                    @if (moreComments === post._id) {
+                      <i class="fa-solid fa-spin fa-spinner"></i>
+                      {{ "POSTS.LOADING" | translate }}
+                    } @else {
+                      {{ "POSTS.LOAD_MORE" | translate }}
+                    }
+                  </button>
+                }
+                <div
+                  class="flex items-center gap-3 p-3 bg-slate-100 rounded-xl mt-2"
+                >
+                  <img
+                    [src]="myData.photo"
+                    class="size-10 rounded-full object-cover"
+                    alt="Your avatar"
+                  />
+                  <div
+                    class="flex flex-1 items-center gap-2 bg-white rounded-full px-3 py-1 relative"
+                  >
+                    <input
+                      type="text"
+                      [(ngModel)]="newComment"
+                      placeholder="Comment as {{ myData.name }}..."
+                      class="flex-1 outline-none text-sm bg-transparent placeholder:text-slate-500"
+                      (keydown.enter)="postComment(post)"
+                    />
+                    <button class="p-1 hover:bg-slate-200 rounded-full">
+                      <i class="fa-regular fa-image text-gray-400"></i>
+                    </button>
+                    <div class="relative">
+                      <button
+                        type="button"
+                        class="p-1 hover:bg-slate-100 rounded-full cursor-pointer"
+                        (click)="toggleEmojiPicker($event)"
+                      >
+                        <i class="fa-regular fa-face-smile text-yellow-400"></i>
+                      </button>
+
+                      @if (showEmojiPicker) {
+                        <div
+                          class="absolute h-50 overflow-y-scroll right-10 z-10 bg-slate-100 rounded-xl shadow-lg p-2"
+                          (click)="$event.stopPropagation()"
+                        >
+                          <emoji-mart
+                            (emojiSelect)="addEmoji($event)"
+                          ></emoji-mart>
+                        </div>
+                      }
+                    </div>
+                    <button
+                      (click)="postComment(post)"
+                      [disabled]="!newComment.trim() || postingComment"
+                      class="size-10 bg-blue-500 text-white rounded-full hover:bg-blue-600 disabled:opacity-50"
+                    >
+                      <i
+                        *ngIf="!postingComment"
+                        class="fa-solid fa-paper-plane"
+                      ></i>
+                      <i
+                        *ngIf="postingComment"
+                        class="fa-solid fa-spinner fa-spin text-sm"
+                      ></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <div
+        class="emptyPosts mt-10 rounded-2xl border border-slate-200 bg-white p-5 text-center text-sm text-slate-500 capitalize"
+      >
+        <p>{{ "USER_PROFILE.NO_POSTS" | translate }}</p>
+      </div>
+    }
+  }
+</div>
+
+@if (showCoverLayer) {
+  <div
+    class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-6"
+  >
+    <button
+      (click)="closeCover()"
+      class="absolute top-5 right-10 text-white text-xl cursor-pointer bg-white/10 hover:bg-white/40 rounded-full p-2"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img
+      [src]="selectedCover"
+      class="max-h-[90vh] max-w-[95vw] rounded-xl shadow-2xl object-contain"
+    />
+  </div>
+}

@@ -1,0 +1,174 @@
+@if (this.isLoading) {
+  <div class="mx-auto w-full max-w-sm rounded-md border border-slate-200 p-4">
+    <div class="flex animate-pulse space-x-4">
+      <div class="size-10 rounded-full bg-gray-200"></div>
+      <div class="flex-1 space-y-6 py-1">
+        <div class="h-2 rounded bg-gray-200"></div>
+        <div class="space-y-3">
+          <div class="grid grid-cols-3 gap-4">
+            <div class="col-span-2 h-2 rounded bg-gray-200"></div>
+            <div class="col-span-1 h-2 rounded bg-gray-200"></div>
+          </div>
+          <div class="h-2 rounded bg-gray-200"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="Postscontainer mx-auto flex flex-col gap-3">
+    @for (post of userPosts; track post) {
+      <div
+        class="post flex flex-col gap-2 border bg-white border-slate-200 rounded-xl dark:bg-gray-400"
+      >
+        <div
+          class="postTitle flex flex-row justify-between items-center px-4 pt-4 relative"
+        >
+          <div class="name flex flex-row align-center gap-2">
+            <img [src]="post.user.photo" class="size-12 rounded-full" alt="" />
+            <div class="userDetails flex flex-col">
+              <a
+                (click)="viewUser(post.user._id)"
+                class="font-semibold cursor-pointer hover:underline dark:text-white"
+                >{{ post.user.name }}</a
+              >
+              <div
+                class="flex flex-row items-center gap-1.5 text-xs dark:text-slate-700"
+              >
+                <p>@{{ post.user.username }}</p>
+                @if (post.privacy === "public") {
+                  <i class="fa-solid fa-earth"></i>
+                  {{ "SECONDARY_POSTS.PUBLIC" | translate }}
+                } @else if (post.privacy === "following") {
+                  <i class="fa-solid fa-user"></i>
+                  {{ "SECONDARY_POSTS.FOLLOWERS" | translate }}
+                } @else {
+                  <i class="fa-solid fa-lock"></i>
+                  {{ "SECONDARY_POSTS.ONLY_ME" | translate }}
+                }
+              </div>
+            </div>
+          </div>
+          <button
+            (click)="viewDetails(post._id)"
+            class="options text-blue-500 cursor-pointer rounded-md text-sm px-3 py-0.5 hover:bg-blue-50"
+          >
+            {{ "SECONDARY_POSTS.VIEW_DETAILS" | translate }}
+          </button>
+        </div>
+        @if (post.sharedPost) {
+          <div
+            class="sharedPost flex flex-col bg-slate-100 dark:bg-gray-300 border border-slate-200 m-3 rounded-lg"
+          >
+            <div class="name flex flex-row align-center gap-2 p-2">
+              <img
+                [src]="post.sharedPost.user.photo"
+                class="size-12 rounded-full"
+                alt=""
+              />
+              <div class="userDetails flex flex-col">
+                <a
+                  (click)="viewUser(post.sharedPost.user._id)"
+                  class="font-semibold cursor-pointer hover:underline dark:text-white"
+                  >{{ post.sharedPost.user.name }}</a
+                >
+                <div
+                  class="flex flex-row items-center gap-1.5 text-xs dark:text-slate-700"
+                >
+                  <p>@{{ post.sharedPost.user.username }}</p>
+                  <p class="text-slate-500">
+                    <i class="fa-regular fa-calendar"></i
+                    >{{ timeAgo(post.sharedPost.createdAt) }}
+                  </p>
+                  @if (post.sharedPost.privacy === "public") {
+                    <i class="fa-solid fa-earth"></i>
+                    {{ "SECONDARY_POSTS.PUBLIC" | translate }}
+                  } @else if (post.sharedPost.privacy === "following") {
+                    <i class="fa-solid fa-user"></i>
+                    {{ "SECONDARY_POSTS.FOLLOWERS" | translate }}
+                  } @else {
+                    <i class="fa-solid fa-lock"></i>
+                    {{ "SECONDARY_POSTS.ONLY_ME" | translate }}
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="postBody px-4">
+              <p>{{ post.sharedPost.body }}</p>
+            </div>
+            <div class="postImage flex flex-col">
+              <img
+                [src]="post.sharedPost.image"
+                class="max-h-140 w-full object-cover"
+                alt=""
+              />
+              <div
+                class="imgTags flex flex-row items-center justify-between p-1.5"
+              >
+                <div class="likes flex flex-row gap-2 items-center text-sm">
+                  <div class="rounded-full bg-blue-500 px-1">
+                    <i class="fa-regular fa-thumbs-up text-white"></i>
+                  </div>
+                  <p class="m-0 text-slate-500">
+                    {{ post.sharedPost.likesCount }} {{ 'SECONDARY_POSTS.LIKES' | translate }}
+                  </p>
+                </div>
+                <div class="other flex flex-row items-center gap-2">
+                  <div class="shares text-xs text-slate-500">
+                    <i class="fa-solid fa-retweet"></i>
+                    {{ post.sharedPost.sharesCount }} {{ 'SECONDARY_POSTS.SHARES' | translate }}
+                  </div>
+                  <div class="comments text-xs text-slate-500">
+                    <i class="fa-regular fa-comment"></i>
+                    {{ post.sharedPost.commentsCount }} {{ 'SECONDARY_POSTS.COMMENTS' | translate }}
+                  </div>
+                  <button
+                    (click)="viewDetails(post.sharedPost._id)"
+                    class="rounded-lg text-blue-600 text-xs px-1 py-0.5 hover:bg-blue-200/40 cursor-pointer capitalize"
+                  >
+                    {{ 'SECONDARY_POSTS.VIEW_ORIGINAL' | translate }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="postBody px-4">
+            <p>{{ post.body }}</p>
+          </div>
+          <div class="postImage flex flex-col">
+            <img
+              [src]="post.image"
+              class="max-h-140 w-full object-cover"
+              alt=""
+            />
+          </div>
+        }
+        <div class="imgTags flex flex-row items-center justify-between p-3">
+          <div class="likes flex flex-row gap-2 items-center text-sm">
+            <div class="rounded-full bg-blue-500 px-1">
+              <i class="fa-regular fa-thumbs-up text-white"></i>
+            </div>
+            <p class="m-0 text-slate-500 dark:text-white">
+              {{ post.likesCount }} {{ 'SECONDARY_POSTS.LIKES' | translate }}
+            </p>
+            <div class="shares text-xs text-slate-500 dark:text-white">
+              <i class="fa-solid fa-retweet"></i>
+              {{ post.sharesCount }} {{ 'SECONDARY_POSTS.SHARES' | translate }}
+            </div>
+            <div class="comments text-xs text-slate-500 dark:text-white">
+              <i class="fa-regular fa-comment"></i>
+              {{ post.commentsCount }} {{ 'SECONDARY_POSTS.COMMENTS' | translate }}
+            </div>
+          </div>
+          <div class="date flex flex-row items-center gap-2">
+            <p class="text-slate-500 dark:text-white">
+              <i class="fa-regular fa-calendar"></i>
+              >{{ timeAgo(post.createdAt) }}
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

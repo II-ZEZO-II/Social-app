@@ -1,0 +1,365 @@
+<!-- <div class="box m-auto w-full max-w-lg bg-white p-8 shadow rounded-xl">
+  <div class="title text-center flex flex-col gap-2 mb-2">
+    <h2 class="text-3xl font-bold">login</h2>
+    <p>
+      Don't have an account?
+      <a class="text-blue-300" href="register/signup">Sign up</a>
+    </p>
+  </div>
+  <div class="tags flex items-center gap-3 *:grow my-3">
+    <button
+      class="googleTag border border-gray-300 rounded-lg hover:scale-105 transition-transform duration-300 flex flex-row justify-center items-center p-2 gap-1 capitalize"
+    >
+      <i class="fa-brands fa-google text-red-500"></i>
+      <p>google</p>
+    </button>
+    <button
+      class="facebookTag bg-blue-400 text-white border rounded-lg hover:scale-105 transition-transform duration-300 flex flex-row justify-center items-center p-2 gap-1 capitalize"
+    >
+      <i class="fa-brands fa-facebook-f"></i>
+      <p>facebook</p>
+    </button>
+  </div>
+  <div
+    class="seperator text-gray-400 text-sm relative text-center after:w-1/3 after:h-px after:bg-linear-to-r after:from-transparent after:via-gray-400/40 after:to-transparent after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 before:w-1/3 before:h-px before:bg-linear-to-r before:from-transparent before:via-gray-400/40 before:to-transparent before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 undefined"
+  >
+    or cotinue with email
+  </div>
+  <form [formGroup]="logInForm" class="formSection my-4">
+    <label for="email" class="block mb-2.5 text-sm font-medium text-heading"
+      >Email Address</label
+    >
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-envelope text-sm text-body"></i>
+      </div>
+      <input
+        formControlName="email"
+        type="text"
+        id="email"
+        [ngClass]="{
+          'border-red-600':
+            logInForm.get('email')?.invalid &&
+            logInForm.get('email')?.touched,
+          'border-green-600':
+            logInForm.get('email')?.valid && logInForm.get('email')?.touched,
+        }"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+        placeholder="name@example.com"
+      />
+    </div>
+    @if (logInForm.get("email")?.errors && logInForm.get("email")?.touched) {
+      @if (
+        logInForm.get("email")?.getError("required") &&
+        logInForm.get("email")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">* Email is required</p>
+      } @else if (
+        logInForm.get("email")?.getError("email") &&
+        logInForm.get("email")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">
+          Enter a valid email address
+        </p>
+      }
+    }
+
+    <label for="password" class="block mt-4 mb-2.5 text-sm font-medium text-heading"
+      >Password</label
+    >
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-lock text-sm text-body"></i>
+      </div>
+      <input
+        formControlName="password"
+        type="password"
+        id="password"
+        [ngClass]="{
+          'border-red-600':
+            logInForm.get('password')?.invalid &&
+            logInForm.get('password')?.touched,
+          'border-green-600':
+            logInForm.get('password')?.valid && logInForm.get('password')?.touched,
+        }"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+        placeholder="••••••••"
+      />
+    </div>
+    @if (
+      logInForm.get("password")?.errors && logInForm.get("password")?.touched
+    ) {
+      @if (
+        logInForm.get("password")?.getError("required") &&
+        logInForm.get("password")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-2">* password is required</p>
+      } @else if (
+        logInForm.get("password")?.getError("pattern") &&
+        logInForm.get("password")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-2">
+          password must be 8-20 characters,with at least one uppercase letter,
+          lowercase letter, special character, and a number
+        </p>
+      }
+    }
+
+  </form>
+  <button
+    type="submit"
+    (click)="submitLogin()"
+    [disabled] = "loading"
+    class="btn w-full py-3 bg-linear-to-r from-blue-600 to-blue-400 border-none text-white font-bold rounded-lg cursor-pointer disabled:bg-linear-to-r disabled:from-gray-600 disabled:to-gray-400 disabled:cursor-not-allowed"
+  >
+    @if (loading){
+      Loading <i class="fa-solid fa-spinner fa-spin"></i>
+    }@else{
+      Sign In <i class="fa-solid fa-arrow-right"></i>
+    }
+  </button>
+  @if (errorToast){
+  <div id="toast-danger" class="mx-auto mt-4 flex items-center w-full max-w-sm p-4 text-white bg-red-300 rounded-base shadow-xs border border-default" role="alert">
+    <div class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-danger bg-danger-soft rounded">
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+        <span class="sr-only">Error icon</span>
+    </div>
+    <div class="ms-3 text-md font-bold">{{message}}</div>
+    <button type="button" class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none" data-dismiss-target="#toast-danger" aria-label="Close">
+        <span class="sr-only">Close</span>
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+    </button>
+  </div>
+  }
+</div> -->
+
+<!-- <button class="mx-5 px-3 py-1 bg-blue-500 text-white rounded-full" (click)="switchLang('en')">EN</button>
+<button class="mx-5 px-3 py-1 bg-blue-500 text-white rounded-full" (click)="switchLang('ar')">AR</button> -->
+
+<div
+  class="bg-white dark:bg-gray-400 dark:border dark:border-slate-200 mb-5 mx-auto max-w-lg p-8 shadow rounded-xl flex flex-row justify-between transition-colors duration-300"
+>
+  <div class="theme flex flex-col items-center dark:text-white">
+    <p class="mb-2">Theme</p>
+    <button
+      (click)="toggleDarkMode()"
+      class="rounded-full inline-flex flex-row gap-2 bg-slate-300 py-2 cursor-pointer dark:border dark:border-slate-200 transition-colors duration-300"
+    >
+      <div
+        [ngClass]="{ 'bg-white text-yellow-500': !isDarkMode }"
+        class="ms-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <i class="fa-solid fa-sun"></i>
+      </div>
+      <div
+        [ngClass]="{ 'bg-slate-500 text-white': isDarkMode }"
+        class="me-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <i class="fa-solid fa-moon"></i>
+      </div>
+    </button>
+  </div>
+  <div class="lang flex flex-col items-center dark:text-white">
+    <p>Language</p>
+    <button
+      (click)="toggleLanguage()"
+      class="rounded-full inline-flex flex-row gap-2 bg-slate-300 py-2 cursor-pointer dark:border dark:border-slate-200 transition-colors duration-300"
+    >
+      <div
+        [ngClass]="{ 'bg-white text-blue-500': lang === 'en' }"
+        class="ms-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <span>EN</span>
+      </div>
+      <div
+        [ngClass]="{ 'bg-white text-blue-500': lang === 'ar' }"
+        class="me-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <span>AR</span>
+      </div>
+    </button>
+  </div>
+</div>
+
+<div
+  class="box m-auto w-full max-w-lg bg-white dark:bg-gray-400 p-8 shadow rounded-xl dark:border dark:border-slate-200"
+>
+  <div class="title text-center flex flex-col gap-2 mb-2">
+    <h2 class="text-3xl font-bold dark:text-white">
+      {{ "LOGIN.TITLE" | translate }}
+    </h2>
+    <p class="dark:text-white">
+      {{ "LOGIN.NO_ACCOUNT" | translate }}
+      <a class="text-blue-500" href="register/signup">{{
+        "LOGIN.SIGN_UP" | translate
+      }}</a>
+    </p>
+  </div>
+  <div
+    class="seperator text-gray-400 dark:text-slate-300 text-sm relative text-center after:w-1/3 after:h-px after:bg-linear-to-r after:from-transparent after:via-gray-400/40 dark:after:via-white after:to-transparent after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 before:w-1/3 before:h-px before:bg-linear-to-r before:from-transparent before:via-gray-400/40 dark:before:via-white before:to-transparent before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 undefined"
+  >
+    {{ "LOGIN.CONTINUE_EMAIL" | translate }}
+  </div>
+  <form [formGroup]="logInForm" class="formSection my-4">
+    <label for="email" class="block mb-2.5 text-sm font-medium text-heading">{{
+      "LOGIN.EMAIL_LABEL" | translate
+    }}</label>
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-envelope text-sm text-body"></i>
+      </div>
+      <input
+        formControlName="email"
+        type="text"
+        id="email"
+        [ngClass]="{
+          'border-red-600':
+            logInForm.get('email')?.invalid && logInForm.get('email')?.touched,
+          'border-green-600':
+            logInForm.get('email')?.valid && logInForm.get('email')?.touched,
+        }"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:text-white transition-colors duration-300"
+        placeholder="{{ 'LOGIN.EMAIL_PLACEHOLDER' | translate }}"
+      />
+    </div>
+    @if (logInForm.get("email")?.errors && logInForm.get("email")?.touched) {
+      @if (
+        logInForm.get("email")?.getError("required") &&
+        logInForm.get("email")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">
+          * {{ "LOGIN.EMAIL_REQUIRED" | translate }}
+        </p>
+      } @else if (
+        logInForm.get("email")?.getError("email") &&
+        logInForm.get("email")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">
+          {{ "LOGIN.EMAIL_INVALID" | translate }}
+        </p>
+      }
+    }
+
+    <label
+      for="password"
+      class="block mt-4 mb-2.5 text-sm font-medium text-heading"
+      >{{ "LOGIN.PASSWORD_LABEL" | translate }}</label
+    >
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-lock text-sm text-body"></i>
+      </div>
+      <input
+        formControlName="password"
+        type="password"
+        id="password"
+        [ngClass]="{
+          'border-red-600':
+            logInForm.get('password')?.invalid &&
+            logInForm.get('password')?.touched,
+          'border-green-600':
+            logInForm.get('password')?.valid &&
+            logInForm.get('password')?.touched,
+        }"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:text-white transition-colors duration-300"
+        placeholder="{{ 'LOGIN.PASSWORD_PLACEHOLDER' | translate }}"
+      />
+    </div>
+    @if (
+      logInForm.get("password")?.errors && logInForm.get("password")?.touched
+    ) {
+      @if (
+        logInForm.get("password")?.getError("required") &&
+        logInForm.get("password")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-2">
+          * {{ "LOGIN.PASSWORD_REQUIRED" | translate }}
+        </p>
+      } @else if (
+        logInForm.get("password")?.getError("pattern") &&
+        logInForm.get("password")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-2">
+          {{ "LOGIN.PASSWORD_PATTERN" | translate }}
+        </p>
+      }
+    }
+  </form>
+  <button
+    type="submit"
+    (click)="submitLogin()"
+    [disabled]="loading"
+    class="btn w-full py-3 bg-linear-to-r from-blue-600 to-blue-400 border-none text-white font-bold rounded-lg cursor-pointer disabled:bg-linear-to-r disabled:from-gray-600 disabled:to-gray-400 disabled:cursor-not-allowed"
+  >
+    @if (loading) {
+      {{ "LOGIN.LOADING" | translate }}
+      <i class="fa-solid fa-spinner fa-spin"></i>
+    } @else {
+      {{ "LOGIN.SIGN_IN" | translate }} <i class="fa-solid fa-arrow-right"></i>
+    }
+  </button>
+  @if (errorToast) {
+    <div
+      id="toast-danger"
+      class="mx-auto mt-4 flex items-center w-full max-w-sm p-4 text-white bg-red-300 rounded-base shadow-xs border border-default"
+      role="alert"
+    >
+      <div
+        class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-danger bg-danger-soft rounded"
+      >
+        <svg
+          class="w-5 h-5"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18 17.94 6M18 18 6.06 6"
+          />
+        </svg>
+        <span class="sr-only">Error icon</span>
+      </div>
+      <div class="ms-3 text-md font-bold">{{ message }}</div>
+      <button
+        type="button"
+        class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+        data-dismiss-target="#toast-danger"
+        aria-label="Close"
+      >
+        <span class="sr-only">Close</span>
+        <svg
+          class="w-5 h-5"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18 17.94 6M18 18 6.06 6"
+          />
+        </svg>
+      </button>
+    </div>
+  }
+</div>

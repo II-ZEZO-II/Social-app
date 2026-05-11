@@ -1,0 +1,284 @@
+<div
+  class="box mt-25 relative mx-auto w-full max-w-lg bg-white dark:bg-gray-400 dark:border-slate-200 dark:border p-8 shadow rounded-xl transition-colors duration-300"
+>
+  <!-- Title -->
+  <div class="title text-center flex flex-col gap-2 mb-4">
+    <h2
+      class="text-3xl font-bold dark:text-white transition-colors duration-300"
+    >
+      {{ "SETTINGS.TITLE" | translate }}
+    </h2>
+    <p
+      class="text-gray-500 text-sm dark:text-gray-700 transition-colors duration-300"
+    >
+      {{ "SETTINGS.SUBTITLE" | translate }}
+    </p>
+  </div>
+
+  <!-- Form -->
+  <form [formGroup]="passwordForm" class="formSection my-4">
+    <!-- Current Password -->
+    <label class="block mb-1 text-sm font-medium text-heading">
+      {{ "SETTINGS.CURRENT_PASSWORD_LABEL" | translate }}
+    </label>
+    <div class="relative">
+      <div class="absolute inset-y-0 inset-s-0 flex items-center ps-3">
+        <i class="fa-solid fa-lock text-sm text-gray-400"></i>
+      </div>
+      <input
+        formControlName="currentPassword"
+        type="password"
+        placeholder="{{ 'SETTINGS.CURRENT_PASSWORD_PLACEHOLDER' | translate }}"
+        [ngClass]="{
+          'border-red-600':
+            passwordForm.get('currentPassword')?.invalid &&
+            passwordForm.get('currentPassword')?.touched,
+          'border-green-600':
+            passwordForm.get('currentPassword')?.valid &&
+            passwordForm.get('currentPassword')?.touched,
+        }"
+        class="block w-full ps-9 pe-3 py-2.5 border border-slate-300 text-sm rounded-base shadow-xs placeholder:text-slate-600 dark:bg-gray-200 dark:border-slate-500 transition-colors duration-300"
+      />
+    </div>
+
+    @if (
+      passwordForm.get("currentPassword")?.errors &&
+      passwordForm.get("currentPassword")?.touched
+    ) {
+      <p class="text-red-600 text-sm mt-1">
+        {{ "SETTINGS.CURRENT_PASSWORD_REQUIRED" | translate }}
+      </p>
+    }
+
+    <!-- New Password -->
+    <label class="block mt-4 mb-1 text-sm font-medium text-heading">
+      {{ "SETTINGS.NEW_PASSWORD_LABEL" | translate }}
+    </label>
+    <div class="relative">
+      <div class="absolute inset-y-0 inset-s-0 flex items-center ps-3">
+        <i class="fa-solid fa-key text-sm text-gray-400"></i>
+      </div>
+      <input
+        formControlName="newPassword"
+        type="password"
+        placeholder="{{ 'SETTINGS.NEW_PASSWORD_PLACEHOLDER' | translate }}"
+        [ngClass]="{
+          'border-red-600':
+            passwordForm.get('newPassword')?.invalid &&
+            passwordForm.get('newPassword')?.touched,
+          'border-green-600':
+            passwordForm.get('newPassword')?.valid &&
+            passwordForm.get('newPassword')?.touched,
+        }"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-slate-300 text-sm rounded-base shadow-xs placeholder:text-slate-600 dark:bg-gray-200 dark:border-slate-500 transition-colors duration-300"
+      />
+    </div>
+
+    @if (
+      passwordForm.get("newPassword")?.errors &&
+      passwordForm.get("newPassword")?.touched
+    ) {
+      @if (passwordForm.get("newPassword")?.getError("required")) {
+        <p class="text-red-600 text-sm mt-1">
+          {{ "SETTINGS.NEW_PASSWORD_REQUIRED" | translate }}
+        </p>
+      } @else if (passwordForm.get("newPassword")?.getError("pattern")) {
+        <p class="text-red-600 text-sm mt-1">
+          {{ "SETTINGS.NEW_PASSWORD_PATTERN" | translate }}
+        </p>
+      }
+    }
+
+    <!-- Confirm Password -->
+    <label class="block mt-4 mb-1 text-sm font-medium text-heading">
+      {{ "SETTINGS.CONFIRM_PASSWORD_LABEL" | translate }}
+    </label>
+    <div class="relative">
+      <div class="absolute inset-y-0 inset-s-0 flex items-center ps-3">
+        <i class="fa-solid fa-lock text-sm text-gray-400"></i>
+      </div>
+      <input
+        formControlName="confirmPassword"
+        type="password"
+        placeholder="{{ 'SETTINGS.CONFIRM_PASSWORD_PLACEHOLDER' | translate }}"
+        [ngClass]="{
+          'border-red-600':
+            passwordForm.get('confirmPassword')?.invalid &&
+            passwordForm.get('confirmPassword')?.touched,
+          'border-green-600':
+            passwordForm.get('confirmPassword')?.valid &&
+            passwordForm.get('confirmPassword')?.touched,
+        }"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-slate-300 text-sm rounded-base shadow-xs placeholder:text-slate-600 dark:bg-gray-200 dark:border-slate-500 transition-colors duration-300"
+      />
+    </div>
+
+    @if (
+      passwordForm.get("confirmPassword")?.errors &&
+      passwordForm.get("confirmPassword")?.touched
+    ) {
+      <p class="text-red-600 text-sm mt-1">
+        {{ "SETTINGS.CONFIRM_PASSWORD_REQUIRED" | translate }}
+      </p>
+    }
+
+    @if (
+      passwordForm.hasError("misMatch") &&
+      passwordForm.get("confirmPassword")?.touched
+    ) {
+      <p class="text-red-600 text-sm mt-1">
+        {{ "SETTINGS.PASSWORD_MISMATCH" | translate }}
+      </p>
+    }
+  </form>
+
+  <!-- Button -->
+  <button
+    type="submit"
+    (click)="changePassword()"
+    [disabled]="loading"
+    [ngClass]="{
+      'cursor-not-allowed from-gray-600 to-gray-400':
+        loading || passwordForm.invalid,
+    }"
+    class="btn w-full py-3 bg-linear-to-r from-blue-600 to-blue-400 text-white font-bold rounded-lg"
+  >
+    @if (loading) {
+      {{ "SETTINGS.LOADING" | translate }}
+      <i class="fa-solid fa-spinner fa-spin"></i>
+    } @else {
+      {{ "SETTINGS.UPDATE_BUTTON" | translate }}
+      <i class="fa-solid fa-arrow-right"></i>
+    }
+  </button>
+
+  <!-- Toast Overlay -->
+  @if (errorToast) {
+    <div
+      id="toast-danger"
+      class="mx-auto mt-4 flex items-center w-full max-w-sm p-4 text-white bg-red-300 rounded-base shadow-xs border border-default"
+      role="alert"
+    >
+      <div
+        class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-danger bg-danger-soft rounded"
+      >
+        <i
+          class="fa-solid fa-xmark w-5 h-5 flex items-center justify-center text-red-500"
+        ></i>
+        <span class="sr-only">{{ "SETTINGS.ERROR_ICON" | translate }}</span>
+      </div>
+      <div class="ms-3 text-md font-bold">{{ message }}</div>
+      <button
+        type="button"
+        class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+        data-dismiss-target="#toast-danger"
+        aria-label="Close"
+      >
+        <span class="sr-only">Close</span>
+        <svg
+          class="w-5 h-5"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18 17.94 6M18 18 6.06 6"
+          />
+        </svg>
+      </button>
+    </div>
+  }
+  @if (successToast) {
+    <div
+      id="toast-success"
+      class="mx-auto mt-4 flex items-center w-full max-w-sm p-4 text-white bg-green-300 rounded-base shadow-xs border border-default"
+      role="alert"
+    >
+      <div
+        class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-success bg-success-soft rounded"
+      >
+        <i
+          class="fa-solid fa-check w-5 h-5 flex items-center justify-center text-green-500"
+        ></i>
+        <span class="sr-only">{{ "SETTINGS.SUCCESS_ICON" | translate }}</span>
+      </div>
+      <div class="ms-3 text-md font-bold">{{ message }}</div>
+      <button
+        type="button"
+        class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+        data-dismiss-target="#toast-danger"
+        aria-label="Close"
+      >
+        <span class="sr-only">Close</span>
+        <svg
+          class="w-5 h-5"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18 17.94 6M18 18 6.06 6"
+          />
+        </svg>
+      </button>
+    </div>
+  }
+</div>
+<div
+  class="bg-white dark:bg-gray-400 dark:border dark:border-slate-200 my-10 mx-auto max-w-lg p-8 shadow rounded-xl flex flex-row justify-between transition-colors duration-300"
+>
+  <div class="theme flex flex-col items-center dark:text-white">
+    <p class="mb-2">{{ "SETTINGS.THEME" | translate }}</p>
+    <button
+      (click)="toggleDarkMode()"
+      class="rounded-full inline-flex flex-row gap-2 bg-slate-300 py-2 cursor-pointer dark:border dark:border-slate-200 transition-colors duration-300"
+    >
+      <div
+        [ngClass]="{ 'bg-white text-yellow-500': !isDarkMode }"
+        class="ms-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <i class="fa-solid fa-sun"></i>
+      </div>
+      <div
+        [ngClass]="{ 'bg-slate-500 text-white': isDarkMode }"
+        class="me-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <i class="fa-solid fa-moon"></i>
+      </div>
+    </button>
+  </div>
+  <div class="lang flex flex-col items-center dark:text-white">
+    <p>{{ "SETTINGS.LANG" | translate }}</p>
+    <button
+      (click)="toggleLanguage()"
+      class="rounded-full inline-flex flex-row gap-2 bg-slate-300 py-2 cursor-pointer dark:border dark:border-slate-200 transition-colors duration-300"
+    >
+      <div
+        [ngClass]="{ 'bg-white text-blue-500': lang === 'en' }"
+        class="ms-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <span>EN</span>
+      </div>
+      <div
+        [ngClass]="{ 'bg-white text-blue-500': lang === 'ar' }"
+        class="me-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <span>AR</span>
+      </div>
+    </button>
+  </div>
+</div>

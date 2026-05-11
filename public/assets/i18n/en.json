@@ -1,0 +1,281 @@
+{
+  "LOGIN": {
+    "TITLE": "Login",
+    "NO_ACCOUNT": "Don't have an account?",
+    "SIGN_UP": "Sign up",
+    "GOOGLE": "Google",
+    "FACEBOOK": "Facebook",
+    "CONTINUE_EMAIL": "Or continue with email",
+
+    "EMAIL_LABEL": "Email Address",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "EMAIL_REQUIRED": "Email is required",
+    "EMAIL_INVALID": "Enter a valid email address",
+
+    "PASSWORD_LABEL": "Password",
+    "PASSWORD_PLACEHOLDER": "••••••••",
+    "PASSWORD_REQUIRED": "Password is required",
+    "PASSWORD_PATTERN": "Password must be 8-20 characters, with at least one uppercase letter, lowercase letter, special character, and a number",
+
+    "SIGN_IN": "Sign In",
+    "LOADING": "Loading..."
+  },
+
+  "SIGNUP": {
+    "TITLE": "Create Account",
+    "HAVE_ACCOUNT": "Already have an account?",
+    "LOGIN": "Log in",
+    "CONTINUE_EMAIL": "Or continue with email",
+
+    "NAME_LABEL": "Full Name",
+    "NAME_PLACEHOLDER": "Enter your full name",
+    "NAME_REQUIRED": "Name is required",
+    "NAME_MIN": "Name must be at least 3 characters",
+    "NAME_MAX": "Name cannot exceed 20 characters",
+
+    "USERNAME_LABEL": "User Name",
+    "USERNAME_PLACEHOLDER": "Username (optional)",
+
+    "EMAIL_LABEL": "Email Address",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "EMAIL_REQUIRED": "Email is required",
+    "EMAIL_INVALID": "Enter a valid email address",
+
+    "PASSWORD_LABEL": "Password",
+    "PASSWORD_PLACEHOLDER": "Create a strong password",
+    "PASSWORD_REQUIRED": "Password is required",
+    "PASSWORD_PATTERN": "Password must be 8-20 characters, with at least one uppercase letter, lowercase letter, special character, and a number",
+
+    "CONFIRM_PASSWORD_LABEL": "Confirm Password",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "Confirm your password",
+    "CONFIRM_PASSWORD_REQUIRED": "This field is required",
+    "PASSWORD_MISMATCH": "Passwords don't match",
+
+    "DOB_LABEL": "Date of Birth",
+    "DOB_REQUIRED": "Date of Birth is required",
+
+    "GENDER_LABEL": "Gender",
+    "GENDER_PLACEHOLDER": "Select your gender",
+    "GENDER_REQUIRED": "Gender is required",
+    "MALE": "Male",
+    "FEMALE": "Female",
+
+    "CREATE_ACCOUNT": "Create Account",
+    "LOADING": "Loading...",
+
+    "SUCCESS": "Account created successfully"
+  },
+
+  "SETTINGS": {
+    "TITLE": "Change Password",
+    "SUBTITLE": "Keep your account secure with a strong password",
+
+    "CURRENT_PASSWORD_LABEL": "Current Password",
+    "CURRENT_PASSWORD_PLACEHOLDER": "Enter current password",
+    "CURRENT_PASSWORD_REQUIRED": "Current password is required",
+
+    "NEW_PASSWORD_LABEL": "New Password",
+    "NEW_PASSWORD_PLACEHOLDER": "Enter new password",
+    "NEW_PASSWORD_REQUIRED": "Password is required",
+    "NEW_PASSWORD_PATTERN": "Password must be 8-20 chars, uppercase, lowercase, number & special char",
+
+    "CONFIRM_PASSWORD_LABEL": "Confirm Password",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "Confirm new password",
+    "CONFIRM_PASSWORD_REQUIRED": "This field is required",
+    "PASSWORD_MISMATCH": "Passwords do not match",
+
+    "UPDATE_BUTTON": "Update Password",
+    "LOADING": "Updating",
+
+    "SUCCESS_ICON": "Success icon",
+    "ERROR_ICON": "Error icon",
+    "CLOSE": "Close",
+
+    "THEME": "Theme",
+    "LANG": "Language"
+  },
+
+  "REGISTER_PAGE": {
+    "APP_NAME": "SocialHub",
+    "TITLE": "welcome back",
+    "TITLE_HIGHLIGHT": "to SocialHub",
+    "SUBTITLE": "Signin to connect people all over the world",
+
+    "FEATURES": {
+      "CHAT_TITLE": "real-time chat",
+      "CHAT_DESC": "instant messaging",
+
+      "MEDIA_TITLE": "shared media",
+      "MEDIA_DESC": "photos & videos",
+
+      "ALERTS_TITLE": "smart alerts",
+      "ALERTS_DESC": "stay updated",
+
+      "COMMUNITIES_TITLE": "communities",
+      "COMMUNITIES_DESC": "find your tribe"
+    },
+
+    "STATS": {
+      "USERS": "active users",
+      "POSTS": "posts shared",
+      "MESSAGES": "messages sent"
+    },
+
+    "REVIEW": {
+      "TEXT": "SocialHub has completely changed how I connect with friends and discover new communities. The experience is seamless!",
+      "NAME": "Alex Johnson",
+      "JOB": "Product Designer"
+    }
+  },
+
+  "NAV": {
+    "APP_NAME": "SocialHub",
+
+    "LINKS": {
+      "FEED": "Feed",
+      "PROFILE": "Profile",
+      "NOTIFICATIONS": "Notifications"
+    },
+
+    "DROPDOWN": {
+      "PROFILE": "Profile",
+      "SETTINGS": "Settings",
+      "LOGOUT": "Log out",
+      "LOGGING_OUT": "Logging you out..."
+    }
+  },
+
+  "SIDEBAR": {
+    "FEED": "Feed",
+    "MY_POSTS": "My Posts",
+    "COMMUNITY": "Community",
+    "SAVED_POSTS": "Saved Posts"
+  },
+
+  "CREATE_POST": {
+    "PLACEHOLDER": "What's on your mind, {{name}}?",
+    "PRIVACY": {
+      "PUBLIC": "Public",
+      "FOLLOWERS": "Followers",
+      "ONLY_ME": "Only me"
+    },
+    "BUTTON": {
+      "PHOTO": "Photo/Video",
+      "FEELING": "Feeling/Activity",
+      "POST": "Post",
+      "POSTING": "Posting"
+    }
+  },
+
+  "SUGGESTED_FRIENDS": {
+    "TITLE": "Suggested Friends",
+    "SEARCH": "Search",
+    "FOLLOW": "Follow",
+    "FOLLOWING": "Following",
+    "FOLLOWERS": "followers",
+    "MUTUAL": "mutual",
+    "VIEW_MORE": "View more",
+    "LOADING_MORE": "Getting more"
+  },
+
+  "PROFILE": {
+    "VIEWCOVER": "View Cover",
+    "CHANGECOVER": "Change Cover",
+    "REMOVECOVER": "Remove",
+    "ADDCOVER": "Add Cover",
+    "SOCIALHUBMEMBER": "SocialHub member",
+    "FOLLOWERS": "Followers",
+    "FOLLOWING": "Following",
+    "BOOKMARKS": "Bookmarks",
+    "ABOUT": "About",
+    "ACTIVEON": "Active on SocialHub",
+    "MYPOSTS": "My Posts",
+    "SAVEDPOSTS": "Saved Posts",
+    "INDECATORS": {
+      "MYPOSTS": "My Posts",
+      "SAVEDPOSTS": "saved"
+    }
+  },
+
+  "NOTIFICATIONS": {
+    "TITLE": "Notifications",
+    "DESCRIPTION": "Realtime updates for likes, comments, shares, and follows.",
+    "MARK_ALL_AS_READ": "Mark all as Read",
+    "MARKING_ALL": "Marking All",
+    "FILTER": {
+      "ALL": "All",
+      "UNREAD": "Unread"
+    },
+    "READ": "Read",
+    "MARK_AS_READ": "mark as read",
+    "NO_NOTIFICATIONS": "No notifications yet",
+    "ACTIONS": {
+      "COMMENTED": "commented on your post",
+      "SHARED": "shared your post",
+      "LIKED": "liked your post"
+    }
+  },
+
+  "POSTS": {
+    "PUBLIC": "Public",
+    "FOLLOWERS": "Followers",
+    "ONLY_ME": "Only me",
+
+    "SAVE_POST": "Save post",
+    "POST_SAVED": "Post saved",
+    "SAVING": "Saving...",
+
+    "EDIT_POST": "Edit post",
+    "DELETE_POST": "Delete post",
+    "DELETING": "Deleting...",
+
+    "VIEW_DETAILS": "View details",
+    "VIEW_ORIGINAL": "View original post",
+
+    "LIKES": "likes",
+    "SHARES": "Shares",
+    "COMMENTS": "Comments",
+
+    "LIKE": "Like",
+    "LIKED": "Liked",
+    "COMMENT": "Comment",
+    "SHARE": "Share",
+
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+
+    "LOAD_MORE": "Load More",
+    "LOADING": "Loading...",
+
+    "REPLY": "Reply",
+    "LIKING": "Liking...",
+    "REPLIES": "Replies",
+
+    "DELETE":"Delete",
+    "EDIT":"Edit"
+  },
+
+  "SECONDARY_POSTS": {
+    "PUBLIC": "Public",
+    "FOLLOWERS": "Followers",
+    "ONLY_ME": "Only me",
+
+    "VIEW_DETAILS": "View Details",
+    "VIEW_ORIGINAL": "View original post",
+
+    "LIKES": "likes",
+    "SHARES": "Shares",
+    "COMMENTS": "Comments"
+  },
+
+  "USER_PROFILE": {
+    "VIEW_COVER": "View Cover",
+    "MEMBER": "SocialHub member",
+
+    "FOLLOW": "Follow",
+    "FOLLOWING": "Following",
+    "UNFOLLOWING": "Unfollowing",
+
+    "NO_POSTS": "No posts yet"
+  }
+}

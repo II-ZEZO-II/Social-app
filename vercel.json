@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/socialApp/browser",
+  "framework": "angular",
+  "installCommand": "npm install"
+}

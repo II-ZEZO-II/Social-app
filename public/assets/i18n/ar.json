@@ -1,0 +1,281 @@
+{
+  "LOGIN": {
+    "TITLE": "تسجيل الدخول",
+    "NO_ACCOUNT": "ليس لديك حساب؟",
+    "SIGN_UP": "إنشاء حساب",
+    "GOOGLE": "جوجل",
+    "FACEBOOK": "فيسبوك",
+    "CONTINUE_EMAIL": "أو المتابعة عبر البريد الإلكتروني",
+
+    "EMAIL_LABEL": "البريد الإلكتروني",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
+    "EMAIL_INVALID": "أدخل بريدًا إلكترونيًا صالحًا",
+
+    "PASSWORD_LABEL": "كلمة المرور",
+    "PASSWORD_PLACEHOLDER": "••••••••",
+    "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+    "PASSWORD_PATTERN": "يجب أن تكون كلمة المرور من 8 إلى 20 حرفًا وتحتوي على حرف كبير وصغير ورقم ورمز خاص",
+
+    "SIGN_IN": "تسجيل الدخول",
+    "LOADING": "جاري التحميل..."
+  },
+
+  "SIGNUP": {
+    "TITLE": "إنشاء حساب",
+    "HAVE_ACCOUNT": "هل لديك حساب بالفعل؟",
+    "LOGIN": "تسجيل الدخول",
+    "CONTINUE_EMAIL": "أو المتابعة عبر البريد الإلكتروني",
+
+    "NAME_LABEL": "الاسم الكامل",
+    "NAME_PLACEHOLDER": "أدخل اسمك الكامل",
+    "NAME_REQUIRED": "الاسم مطلوب",
+    "NAME_MIN": "يجب أن يكون الاسم 3 أحرف على الأقل",
+    "NAME_MAX": "يجب ألا يزيد الاسم عن 20 حرفًا",
+
+    "USERNAME_LABEL": "اسم المستخدم",
+    "USERNAME_PLACEHOLDER": "اسم المستخدم (اختياري)",
+
+    "EMAIL_LABEL": "البريد الإلكتروني",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
+    "EMAIL_INVALID": "أدخل بريدًا إلكترونيًا صالحًا",
+
+    "PASSWORD_LABEL": "كلمة المرور",
+    "PASSWORD_PLACEHOLDER": "أنشئ كلمة مرور قوية",
+    "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+    "PASSWORD_PATTERN": "يجب أن تكون كلمة المرور من 8 إلى 20 حرفًا وتحتوي على حرف كبير وصغير ورقم ورمز خاص",
+
+    "CONFIRM_PASSWORD_LABEL": "تأكيد كلمة المرور",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "أعد إدخال كلمة المرور",
+    "CONFIRM_PASSWORD_REQUIRED": "هذا الحقل مطلوب",
+    "PASSWORD_MISMATCH": "كلمتا المرور غير متطابقتين",
+
+    "DOB_LABEL": "تاريخ الميلاد",
+    "DOB_REQUIRED": "تاريخ الميلاد مطلوب",
+
+    "GENDER_LABEL": "النوع",
+    "GENDER_PLACEHOLDER": "اختر النوع",
+    "GENDER_REQUIRED": "النوع مطلوب",
+    "MALE": "ذكر",
+    "FEMALE": "أنثى",
+
+    "CREATE_ACCOUNT": "إنشاء حساب",
+    "LOADING": "جاري التحميل...",
+
+    "SUCCESS": "تم إنشاء الحساب بنجاح"
+  },
+
+  "SETTINGS": {
+    "TITLE": "تغيير كلمة المرور",
+    "SUBTITLE": "حافظ على أمان حسابك باستخدام كلمة مرور قوية",
+
+    "CURRENT_PASSWORD_LABEL": "كلمة المرور الحالية",
+    "CURRENT_PASSWORD_PLACEHOLDER": "أدخل كلمة المرور الحالية",
+    "CURRENT_PASSWORD_REQUIRED": "كلمة المرور الحالية مطلوبة",
+
+    "NEW_PASSWORD_LABEL": "كلمة المرور الجديدة",
+    "NEW_PASSWORD_PLACEHOLDER": "أدخل كلمة مرور جديدة",
+    "NEW_PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+    "NEW_PASSWORD_PATTERN": "يجب أن تكون كلمة المرور من 8 إلى 20 حرفًا وتحتوي على حرف كبير وصغير ورقم ورمز خاص",
+
+    "CONFIRM_PASSWORD_LABEL": "تأكيد كلمة المرور",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "أكد كلمة المرور الجديدة",
+    "CONFIRM_PASSWORD_REQUIRED": "هذا الحقل مطلوب",
+    "PASSWORD_MISMATCH": "كلمتا المرور غير متطابقتين",
+
+    "UPDATE_BUTTON": "تحديث كلمة المرور",
+    "LOADING": "جارٍ التحديث",
+
+    "SUCCESS_ICON": "أيقونة النجاح",
+    "ERROR_ICON": "أيقونة الخطأ",
+    "CLOSE": "إغلاق",
+
+    "THEME": "السمه",
+    "LANG": "اللغة"
+  },
+
+  "REGISTER_PAGE": {
+    "APP_NAME": "سوشيال هب",
+    "TITLE": "مرحبًا بعودتك",
+    "TITLE_HIGHLIGHT": "إلى سوشيال هب",
+    "SUBTITLE": "سجّل الدخول للتواصل مع أشخاص من جميع أنحاء العالم",
+
+    "FEATURES": {
+      "CHAT_TITLE": "دردشة فورية",
+      "CHAT_DESC": "مراسلة مباشرة",
+
+      "MEDIA_TITLE": "مشاركة الوسائط",
+      "MEDIA_DESC": "صور وفيديوهات",
+
+      "ALERTS_TITLE": "تنبيهات ذكية",
+      "ALERTS_DESC": "ابقَ على اطلاع",
+
+      "COMMUNITIES_TITLE": "مجتمعات",
+      "COMMUNITIES_DESC": "اعثر على مجتمعك"
+    },
+
+    "STATS": {
+      "USERS": "مستخدم نشط",
+      "POSTS": "منشور تم مشاركته",
+      "MESSAGES": "رسالة مرسلة"
+    },
+
+    "REVIEW": {
+      "TEXT": "لقد غيّر سوشيال هب تمامًا طريقة تواصلي مع الأصدقاء واكتشاف مجتمعات جديدة. التجربة سلسة جدًا!",
+      "NAME": "أليكس جونسون",
+      "JOB": "مصمم منتجات"
+    }
+  },
+
+  "NAV": {
+    "APP_NAME": "سوشيال هب",
+
+    "LINKS": {
+      "FEED": "الصفحة الرئيسية",
+      "PROFILE": "الملف الشخصي",
+      "NOTIFICATIONS": "الإشعارات"
+    },
+
+    "DROPDOWN": {
+      "PROFILE": "الملف الشخصي",
+      "SETTINGS": "الإعدادات",
+      "LOGOUT": "تسجيل الخروج",
+      "LOGGING_OUT": "جاري تسجيل الخروج..."
+    }
+  },
+
+  "SIDEBAR": {
+    "FEED": "المنشورات",
+    "MY_POSTS": "منشوراتي",
+    "COMMUNITY": "المجتمع",
+    "SAVED_POSTS": "المنشورات المحفوظة"
+  },
+
+  "CREATE_POST": {
+    "PLACEHOLDER": "ما رأيك يا {{name}}؟",
+    "PRIVACY": {
+      "PUBLIC": "عام",
+      "FOLLOWERS": "المتابعون",
+      "ONLY_ME": "أنا فقط"
+    },
+    "BUTTON": {
+      "PHOTO": "صورة/فيديو",
+      "FEELING": "شعور/نشاط",
+      "POST": "نشر",
+      "POSTING": "جارٍ النشر"
+    }
+  },
+
+  "SUGGESTED_FRIENDS": {
+    "TITLE": "أصدقاء مقترحون",
+    "SEARCH": "بحث",
+    "FOLLOW": "متابعة",
+    "FOLLOWING": "جارٍ المتابعة",
+    "FOLLOWERS": "متابعون",
+    "MUTUAL": "مشترك",
+    "VIEW_MORE": "عرض المزيد",
+    "LOADING_MORE": "جاري التحميل"
+  },
+
+  "PROFILE": {
+    "VIEWCOVER": "عرض الغلاف",
+    "CHANGECOVER": "تغيير الغلاف",
+    "REMOVECOVER": "حذف",
+    "ADDCOVER": "إضافة غلاف",
+    "SOCIALHUBMEMBER": "عضو في SocialHub",
+    "FOLLOWERS": "المتابعين",
+    "FOLLOWING": "اتابع",
+    "BOOKMARKS": "المحفوظات",
+    "ABOUT": "معلومات عني",
+    "ACTIVEON": "نشط على SocialHub",
+    "MYPOSTS": "منشوراتي",
+    "SAVEDPOSTS": "المنشورات المحفوظة",
+    "INDECATORS": {
+      "MYPOSTS": "منشوراتي",
+      "SAVEDPOSTS": "المنشورات المحفوظة"
+    }
+  },
+
+  "NOTIFICATIONS": {
+    "TITLE": "الإشعارات",
+    "DESCRIPTION": "تحديثات مباشرة للإعجابات والتعليقات والمشاركات والمتابعات.",
+    "MARK_ALL_AS_READ": "تحديد الكل كمقروء",
+    "MARKING_ALL": "جاري تحديد الكل",
+    "FILTER": {
+      "ALL": "الكل",
+      "UNREAD": "غير مقروء"
+    },
+    "READ": "تمت القراءة",
+    "MARK_AS_READ": "تحديد كمقروء",
+    "NO_NOTIFICATIONS": "لا توجد إشعارات بعد",
+    "ACTIONS": {
+      "COMMENTED": "علق على منشورك",
+      "SHARED": "شارك منشورك",
+      "LIKED": "أعجب بمنشورك"
+    }
+  },
+
+  "POSTS": {
+    "PUBLIC": "عام",
+    "FOLLOWERS": "المتابعين",
+    "ONLY_ME": "أنا فقط",
+
+    "SAVE_POST": "حفظ المنشور",
+    "POST_SAVED": "تم حفظ المنشور",
+    "SAVING": "جاري الحفظ...",
+
+    "EDIT_POST": "تعديل المنشور",
+    "DELETE_POST": "حذف المنشور",
+    "DELETING": "جاري الحذف...",
+
+    "VIEW_DETAILS": "عرض التفاصيل",
+    "VIEW_ORIGINAL": "عرض المنشور الأصلي",
+
+    "LIKES": "إعجابات",
+    "SHARES": "مشاركات",
+    "COMMENTS": "تعليقات",
+
+    "LIKE": "إعجاب",
+    "LIKED": "تم الإعجاب",
+    "COMMENT": "تعليق",
+    "SHARE": "مشاركة",
+
+    "SAVE": "حفظ",
+    "CANCEL": "إلغاء",
+
+    "LOAD_MORE": "عرض المزيد",
+    "LOADING": "جاري التحميل...",
+
+    "REPLY": "رد",
+    "LIKING": "جاري الإعجاب...",
+    "REPLIES": "الردود",
+
+    "DELETE": "حذف",
+    "EDIT": "تعديل"
+  },
+
+  "SECONDARY_POSTS": {
+    "PUBLIC": "عام",
+    "FOLLOWERS": "المتابعين",
+    "ONLY_ME": "أنا فقط",
+
+    "VIEW_DETAILS": "عرض التفاصيل",
+    "VIEW_ORIGINAL": "عرض المنشور الأصلي",
+
+    "LIKES": "إعجاب",
+    "SHARES": "مشاركة",
+    "COMMENTS": "تعليقات"
+  },
+
+  "USER_PROFILE": {
+    "VIEW_COVER": "عرض الغلاف",
+    "MEMBER": "عضو في SocialHub",
+
+    "FOLLOW": "متابعة",
+    "FOLLOWING": "جاري المتابعة",
+    "UNFOLLOWING": "جاري إلغاء المتابعة",
+
+    "NO_POSTS": "لا توجد منشورات بعد"
+  }
+}

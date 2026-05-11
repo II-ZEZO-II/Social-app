@@ -1,0 +1,218 @@
+<nav
+  class="fixed top-0 inset-x-0 z-40 border-b bg-white border-slate-200/90 dark:bg-gray-400"
+>
+  <div
+    class="container mx-auto max-w-7xl gap-2 px-2 py-1.5 flex items-center justify-between"
+  >
+    <!-- Logo -->
+    <div
+      class="flex flex-row items-center justify-between gap-2 w-full md:w-auto"
+    >
+      <div class="flex flex-row items-center justify-center gap-2">
+        <img
+          src="images/siteLogo.png"
+          class="size-9 w-9 rounded-xl object-cover"
+          alt=""
+        />
+        <p
+          class="m-0 bg-linear-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent text-xl font-bold"
+        >
+          {{ "NAV.APP_NAME" | translate }}
+        </p>
+      </div>
+
+      <button
+        class="md:hidden inline-flex items-center justify-center rounded-xl border border-slate-200 bg-gray-100/80 p-2 text-gray-600 hover:bg-gray-200"
+        (click)="toggleMenu()"
+        aria-label="Toggle navigation"
+      >
+        @if (isMenuOpen) {
+          <i class="fa-solid fa-xmark"></i>
+        } @else {
+          <i class="fa-solid fa-bars"></i>
+        }
+      </button>
+    </div>
+
+    <!-- Links -->
+    <div
+      class="hidden md:flex flex-row gap-5 bg-gray-100/50 border border-slate-200 px-5 py-1 rounded-xl"
+    >
+      <a
+        class="text-gray-500 font-bold hover:bg-white hover:text-black rounded-2xl px-2 py-1.5 duration-300"
+        routerLinkActive="bg-white !text-blue-500"
+        routerLink="/home/feed"
+      >
+        <i class="fa-solid fa-home"></i>
+        {{ "NAV.LINKS.FEED" | translate }}
+      </a>
+
+      <a
+        class="text-gray-500 font-bold hover:bg-white hover:text-black rounded-2xl px-2 py-1.5 duration-300"
+        routerLinkActive="bg-white !text-blue-500"
+        routerLink="/home/profile"
+      >
+        <i class="fa-solid fa-user"></i>
+        {{ "NAV.LINKS.PROFILE" | translate }}
+      </a>
+
+      <a
+        class="text-gray-500 font-bold hover:bg-white hover:text-black rounded-2xl px-2 py-1.5 duration-300"
+        routerLinkActive="bg-white !text-blue-500"
+        routerLink="/home/notifications"
+      >
+        <span class="relative">
+          <i class="fa-solid fa-message"></i>
+
+          @if (unreadCount > 0) {
+            <div
+              class="absolute bg-red-500 rounded-full size-4 flex items-center justify-center text-white text-2xs -top-2 -inset-e-2"
+            >
+              {{ unreadCount }}
+            </div>
+          }
+        </span>
+
+        {{ "NAV.LINKS.NOTIFICATIONS" | translate }}
+      </a>
+    </div>
+
+    <!-- User Dropdown -->
+    <div class="relative hidden md:block">
+      <button
+        (click)="toggleDropdown()"
+        class="flex flex-row items-center gap-2 rounded-full px-2 py-1.5 bg-gray-100/50 border border-slate-200 hover:bg-gray-300/50 duration-300 cursor-pointer text-gray-500"
+      >
+        <img
+          [src]="userPhoto"
+          alt="user"
+          class="size-8 rounded-full object-cover"
+        />
+        <p>{{ userName }}</p>
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      @if (isDropdownOpen) {
+        <div
+          class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50"
+        >
+          <a
+            routerLink="/home/profile"
+            class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
+          >
+            <i class="fa-solid fa-user"></i>
+            {{ "NAV.DROPDOWN.PROFILE" | translate }}
+          </a>
+
+          <a
+            routerLink="settings"
+            class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
+          >
+            <i class="fa-solid fa-gear"></i>
+            {{ "NAV.DROPDOWN.SETTINGS" | translate }}
+          </a>
+
+          <button
+            (click)="logOut()"
+            class="w-full cursor-pointer px-4 py-2 text-red-500 hover:bg-red-50"
+          >
+            @if (loggingOut) {
+              {{ "NAV.DROPDOWN.LOGGING_OUT" | translate }}
+              <i class="fa-solid fa-spinner fa-spin"></i>
+            } @else {
+              {{ "NAV.DROPDOWN.LOGOUT" | translate }}
+            }
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (isMenuOpen) {
+    <div class="md:hidden border-t border-slate-200 bg-white px-4 py-4">
+      <div class="flex items-center gap-3 mb-4">
+        <img
+          [src]="userPhoto"
+          alt="user"
+          class="size-10 rounded-full object-cover"
+        />
+        <div>
+          <p class="text-base font-semibold text-gray-700">{{ userName }}</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <a
+          routerLink="/home/feed"
+          class="block rounded-2xl border border-slate-200 bg-gray-50 px-4 py-3 text-gray-700 font-semibold hover:bg-gray-100"
+          (click)="closeMenu()"
+        >
+          <i class="fa-solid fa-home mr-2"></i>
+          {{ "NAV.LINKS.FEED" | translate }}
+        </a>
+
+        <a
+          routerLink="/home/profile"
+          class="block rounded-2xl border border-slate-200 bg-gray-50 px-4 py-3 text-gray-700 font-semibold hover:bg-gray-100"
+          (click)="closeMenu()"
+        >
+          <i class="fa-solid fa-user mr-2"></i>
+          {{ "NAV.LINKS.PROFILE" | translate }}
+        </a>
+
+        <a
+          routerLink="/home/notifications"
+          class="block rounded-2xl border border-slate-200 bg-gray-50 px-4 py-3 text-gray-700 font-semibold hover:bg-gray-100"
+          (click)="closeMenu()"
+        >
+          <span class="flex items-center gap-2">
+            <span class="relative">
+              <i class="fa-solid fa-message"></i>
+
+              @if (unreadCount > 0) {
+                <span
+                  class="absolute -top-2 -right-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] text-white"
+                >
+                  {{ unreadCount }}
+                </span>
+              }
+            </span>
+            {{ "NAV.LINKS.NOTIFICATIONS" | translate }}
+          </span>
+        </a>
+      </div>
+
+      <div class="mt-4 space-y-2 border-t border-slate-200 pt-4">
+        <a
+          routerLink="/home/profile"
+          class="block rounded-2xl border border-slate-200 bg-gray-50 px-4 py-3 text-gray-700 hover:bg-gray-100"
+          (click)="closeMenu()"
+        >
+          <i class="fa-solid fa-user"></i>
+          {{ "NAV.DROPDOWN.PROFILE" | translate }}
+        </a>
+
+        <a
+          routerLink="settings"
+          class="block rounded-2xl border border-slate-200 bg-gray-50 px-4 py-3 text-gray-700 hover:bg-gray-100"
+          (click)="closeMenu()"
+        >
+          <i class="fa-solid fa-gear"></i>
+          {{ "NAV.DROPDOWN.SETTINGS" | translate }}
+        </a>
+
+        <button
+          (click)="logOut()"
+          class="w-full rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-600 hover:bg-red-100"
+        >
+          @if (loggingOut) {
+            {{ "NAV.DROPDOWN.LOGGING_OUT" | translate }}
+            <i class="fa-solid fa-spinner fa-spin"></i>
+          } @else {
+            {{ "NAV.DROPDOWN.LOGOUT" | translate }}
+          }
+        </button>
+      </div>
+    </div>
+  }
+</nav>

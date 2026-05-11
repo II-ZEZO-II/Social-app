@@ -1,0 +1,490 @@
+<div
+  class="bg-white dark:bg-gray-400 dark:border dark:border-slate-200 mb-5 mx-auto max-w-lg p-8 shadow rounded-xl flex flex-row justify-between transition-colors duration-300"
+>
+  <div class="theme flex flex-col items-center dark:text-white">
+    <p class="mb-2">Theme</p>
+    <button
+      (click)="toggleDarkMode()"
+      class="rounded-full inline-flex flex-row gap-2 bg-slate-300 py-2 cursor-pointer dark:border dark:border-slate-200 transition-colors duration-300"
+    >
+      <div
+        [ngClass]="{ 'bg-white text-yellow-500': !isDarkMode }"
+        class="ms-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <i class="fa-solid fa-sun"></i>
+      </div>
+      <div
+        [ngClass]="{ 'bg-slate-500 text-white': isDarkMode }"
+        class="me-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <i class="fa-solid fa-moon"></i>
+      </div>
+    </button>
+  </div>
+  <div class="lang flex flex-col items-center dark:text-white">
+    <p>Language</p>
+    <button
+      (click)="toggleLanguage()"
+      class="rounded-full inline-flex flex-row gap-2 bg-slate-300 py-2 cursor-pointer dark:border dark:border-slate-200 transition-colors duration-300"
+    >
+      <div
+        [ngClass]="{ 'bg-white text-blue-500': lang === 'en' }"
+        class="ms-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <span>EN</span>
+      </div>
+      <div
+        [ngClass]="{ 'bg-white text-blue-500': lang === 'ar' }"
+        class="me-5 flex justify-center items-center rounded-full size-7 transition-all duration-300"
+      >
+        <span>AR</span>
+      </div>
+    </button>
+  </div>
+</div>
+
+<div
+  class="box relative mx-auto w-full max-w-lg bg-white dark:bg-gray-400 dark:border dark:border-slate-200 p-8 shadow rounded-xl"
+>
+  <div class="title text-center flex flex-col gap-2 mb-2">
+    <h2 class="text-3xl font-bold dark:text-white">
+      {{ "SIGNUP.TITLE" | translate }}
+    </h2>
+    <p class="dark:text-white">
+      {{ "SIGNUP.HAVE_ACCOUNT" | translate }}
+      <a class="text-blue-500" href="register/login">{{
+        "SIGNUP.LOGIN" | translate
+      }}</a>
+    </p>
+  </div>
+  <div
+    class="seperator text-gray-400 dark:text-slate-300 text-sm relative text-center after:w-1/3 after:h-px after:bg-linear-to-r after:from-transparent after:via-gray-400/40 dark:after:via-white after:to-transparent after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 before:w-1/3 before:h-px before:bg-linear-to-r before:from-transparent before:via-gray-400/40 dark:before:via-white before:to-transparent before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 undefined"
+  >
+    {{ "SIGNUP.CONTINUE_EMAIL" | translate }}
+  </div>
+  <form [formGroup]="signUpForm" class="formSection my-4">
+    <label for="Name" class="block mb-1 text-sm font-medium text-heading">{{
+      "SIGNUP.NAME_LABEL" | translate
+    }}</label>
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-user text-sm text-gray-400"></i>
+      </div>
+      <input
+        [ngClass]="{
+          'border-red-600':
+            signUpForm.get('name')?.invalid && signUpForm.get('name')?.touched,
+          'border-green-600':
+            signUpForm.get('name')?.valid && signUpForm.get('name')?.touched,
+        }"
+        formControlName="name"
+        type="text"
+        id="Name"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:border-white dark:text-white transition-colors duration-300"
+        placeholder="{{ 'SIGNUP.NAME_PLACEHOLDER' | translate }}"
+      />
+    </div>
+    @if (signUpForm.get("name")?.errors && signUpForm.get("name")?.touched) {
+      @if (
+        signUpForm.get("name")?.getError("required") &&
+        signUpForm.get("name")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">
+          {{ "SIGNUP.NAME_REQUIRED" | translate }}
+        </p>
+      } @else if (
+        signUpForm.get("name")?.getError("minlength") &&
+        signUpForm.get("name")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">
+          {{ "SIGNUP.NAME_MIN" | translate }}
+        </p>
+      } @else if (
+        signUpForm.get("name")?.getError("maxlength") &&
+        signUpForm.get("name")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">
+          {{ "SIGNUP.NAME_MAX" | translate }}
+        </p>
+      }
+    }
+
+    <label
+      for="userName"
+      class="block mt-4 mb-1 text-sm font-medium text-heading"
+      >{{ "SIGNUP.USERNAME_LABEL" | translate }}</label
+    >
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-at text-sm text-gray-400"></i>
+      </div>
+      <input
+        formControlName="username"
+        type="text"
+        id="userName"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:border-white dark:text-white transition-colors duration-300"
+        placeholder="{{ 'SIGNUP.USERNAME_PLACEHOLDER' | translate }}"
+      />
+    </div>
+
+    <label
+      for="email"
+      class="block mt-4 mb-1 text-sm font-medium text-heading"
+      >{{ "SIGNUP.EMAIL_LABEL" | translate }}</label
+    >
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-envelope text-sm text-gray-400"></i>
+      </div>
+      <input
+        [ngClass]="{
+          'border-red-600':
+            signUpForm.get('email')?.invalid &&
+            signUpForm.get('email')?.touched,
+          'border-green-600':
+            signUpForm.get('email')?.valid && signUpForm.get('email')?.touched,
+        }"
+        formControlName="email"
+        type="email"
+        id="email"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:border-white dark:text-white transition-colors duration-300"
+        placeholder="{{ 'SIGNUP.EMAIL_PLACEHOLDER' | translate }}"
+      />
+    </div>
+    @if (signUpForm.get("email")?.errors && signUpForm.get("email")?.touched) {
+      @if (
+        signUpForm.get("email")?.getError("required") &&
+        signUpForm.get("email")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">
+          {{ "SIGNUP.EMAIL_REQUIRED" | translate }}
+        </p>
+      } @else if (
+        signUpForm.get("email")?.getError("email") &&
+        signUpForm.get("email")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-0 mt-1">
+          {{ "SIGNUP.EMAIL_INVALID" | translate }}
+        </p>
+      }
+    }
+
+    <label
+      for="password"
+      class="block mt-4 mb-1 text-sm font-medium text-heading"
+      >{{ "SIGNUP.PASSWORD_LABEL" | translate }}</label
+    >
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-lock text-sm text-gray-400"></i>
+      </div>
+      <input
+        [ngClass]="{
+          'border-red-600':
+            signUpForm.get('password')?.invalid &&
+            signUpForm.get('password')?.touched,
+          'border-green-600':
+            signUpForm.get('password')?.valid &&
+            signUpForm.get('password')?.touched,
+        }"
+        formControlName="password"
+        type="password"
+        id="password"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:border-white dark:text-white transition-colors duration-300"
+        placeholder="{{ 'SIGNUP.PASSWORD_PLACEHOLDER' | translate }}"
+      />
+    </div>
+    @if (
+      signUpForm.get("password")?.errors && signUpForm.get("password")?.touched
+    ) {
+      @if (
+        signUpForm.get("password")?.getError("required") &&
+        signUpForm.get("password")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-2">
+          {{ "SIGNUP.PASSWORD_REQUIRED" | translate }}
+        </p>
+      } @else if (
+        signUpForm.get("password")?.getError("pattern") &&
+        signUpForm.get("password")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-2">
+          {{ "SIGNUP.PASSWORD_PATTERN" | translate }}
+        </p>
+      }
+    }
+
+    <label
+      for="rePassword"
+      class="block mt-4 mb-1 text-sm font-medium text-heading"
+      >{{ "SIGNUP.CONFIRM_PASSWORD_LABEL" | translate }}</label
+    >
+    <div class="relative">
+      <div
+        class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+      >
+        <i class="fa-solid fa-lock text-sm text-gray-400"></i>
+      </div>
+      <input
+        formControlName="rePassword"
+        type="Password"
+        id="rePassword"
+        [ngClass]="{
+          'border-red-600':
+            signUpForm.get('rePassword')?.invalid &&
+            signUpForm.get('rePassword')?.touched,
+        }"
+        class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:border-white dark:text-white transition-colors duration-300"
+        placeholder="{{ 'SIGNUP.CONFIRM_PASSWORD_PLACEHOLDER' | translate }}"
+      />
+    </div>
+    @if (
+      signUpForm.get("rePassword")?.errors &&
+      signUpForm.get("rePassword")?.touched
+    ) {
+      @if (
+        signUpForm.get("rePassword")?.getError("required") &&
+        signUpForm.get("rePassword")?.touched
+      ) {
+        <p class="text-red-600 text-sm mb-2">
+          {{ "SIGNUP.CONFIRM_PASSWORD_REQUIRED" | translate }}
+        </p>
+      }
+    }
+    @if (
+      signUpForm.hasError("misMatch") && signUpForm.get("rePassword")?.touched
+    ) {
+      <p class="text-red-600 text-sm mb-2">
+        {{ "SIGNUP.PASSWORD_MISMATCH" | translate }}
+      </p>
+    }
+
+    <div class="grid md:grid-cols-2 md:gap-6 mt-4">
+      <div class="relative z-0 w-full mb-5 group">
+        <label
+          for="dateOfBirth"
+          class="block mb-1 text-sm font-medium text-heading"
+          >{{ "SIGNUP.DOB_LABEL" | translate }}</label
+        >
+        <div class="relative">
+          <div
+            class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+          >
+            <i class="fa-solid fa-calendar text-sm text-gray-400"></i>
+          </div>
+          <input
+            id="dateOfBirth"
+            formControlName="dateOfBirth"
+            type="date"
+            [ngClass]="{
+              'border-red-600':
+                signUpForm.get('dateOfBirth')?.invalid &&
+                signUpForm.get('dateOfBirth')?.touched,
+              'border-green-600':
+                signUpForm.get('dateOfBirth')?.valid &&
+                signUpForm.get('dateOfBirth')?.touched,
+            }"
+            class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:border-white dark:text-white transition-colors duration-300"
+          />
+        </div>
+        @if (
+          signUpForm.get("dateOfBirth")?.errors &&
+          signUpForm.get("dateOfBirth")?.touched
+        ) {
+          @if (
+            signUpForm.get("dateOfBirth")?.getError("required") &&
+            signUpForm.get("dateOfBirth")?.touched
+          ) {
+            <p class="text-red-600 text-sm mb-0 mt-1">
+              {{ "SIGNUP.DOB_REQUIRED" | translate }}
+            </p>
+          }
+        }
+      </div>
+      <div class="relative z-0 w-full mb-5 group">
+        <label
+          for="gender"
+          class="block mb-1 text-sm font-medium text-heading"
+          >{{ "SIGNUP.GENDER_LABEL" | translate }}</label
+        >
+        <div class="relative">
+          <div
+            class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none"
+          >
+            <i class="fa-solid fa-person-half-dress text-sm text-gray-400"></i>
+          </div>
+          <select
+            formControlName="gender"
+            id="gender"
+            [ngClass]="{
+              'border-red-600':
+                signUpForm.get('gender')?.invalid &&
+                signUpForm.get('gender')?.touched,
+              'border-green-600':
+                signUpForm.get('gender')?.valid &&
+                signUpForm.get('gender')?.touched,
+            }"
+            class="block w-full ps-9 pe-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs placeholder:text-gray-500 focus:outline-none focus:border-blue-500 focus:ring-0 dark:bg-gray-300 dark:border-white dark:text-white transition-colors duration-300"
+          >
+            <option disabled selected hidden value="">
+              {{ "SIGNUP.GENDER_PLACEHOLDER" | translate }}
+            </option>
+            <option value="male">{{ "SIGNUP.MALE" | translate }}</option>
+            <option value="female">{{ "SIGNUP.FEMALE" | translate }}</option>
+          </select>
+        </div>
+        @if (
+          signUpForm.get("gender")?.errors && signUpForm.get("gender")?.touched
+        ) {
+          @if (
+            signUpForm.get("gender")?.getError("required") &&
+            signUpForm.get("gender")?.touched
+          ) {
+            <p class="text-red-600 text-sm mb-0 mt-1">
+              {{ "SIGNUP.GENDER_REQUIRED" | translate }}
+            </p>
+          }
+        }
+      </div>
+    </div>
+  </form>
+  <button
+    type="submit"
+    (click)="createAcc()"
+    [disabled]="loading"
+    class="btn w-full py-3 bg-linear-to-r from-blue-600 to-blue-400 border-none text-white font-bold rounded-lg cursor-pointer disabled:bg-linear-to-r disabled:from-gray-600 disabled:to-gray-400 disabled:cursor-not-allowed"
+  >
+    @if (loading) {
+      {{ "SIGNUP.LOADING" | translate }}
+      <i class="fa-solid fa-spinner fa-spin"></i>
+    } @else {
+      {{ "SIGNUP.CREATE_ACCOUNT" | translate }}
+      <i class="fa-solid fa-arrow-right"></i>
+    }
+  </button>
+  @if (successToast || errorToast) {
+    <div class="absolute inset-0 bg-black/40 rounded-xl z-40"></div>
+    @if (successToast) {
+      <div
+        id="toast-success"
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 z-50 flex items-center w-full max-w-sm p-4 text-white bg-green-300 rounded-base shadow-xs border border-default"
+        role="alert"
+      >
+        <div
+          class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-success bg-success-soft rounded"
+        >
+          <svg
+            class="w-5 h-5"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 11.917 9.724 16.5 19 7.5"
+            />
+          </svg>
+          <span class="sr-only">Check icon</span>
+        </div>
+        <div class="ms-3 text-md font-bold">
+          {{ "SIGNUP.SUCCESS" | translate }}
+        </div>
+        <button
+          type="button"
+          class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+          data-dismiss-target="#toast-success"
+          aria-label="Close"
+        >
+          <span class="sr-only">Close</span>
+          <svg
+            class="w-5 h-5"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18 17.94 6M18 18 6.06 6"
+            />
+          </svg>
+        </button>
+      </div>
+    }
+    @if (errorToast) {
+      <div
+        id="toast-danger"
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 z-50 flex items-center w-full max-w-sm p-4 text-white bg-red-300 rounded-base shadow-xs border border-default"
+        role="alert"
+      >
+        <div
+          class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-danger bg-danger-soft rounded"
+        >
+          <svg
+            class="w-5 h-5"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18 17.94 6M18 18 6.06 6"
+            />
+          </svg>
+          <span class="sr-only">Error icon</span>
+        </div>
+        <div class="ms-3 text-md font-bold">{{ message }}</div>
+        <button
+          type="button"
+          class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+          data-dismiss-target="#toast-danger"
+          aria-label="Close"
+        >
+          <span class="sr-only">Close</span>
+          <svg
+            class="w-5 h-5"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18 17.94 6M18 18 6.06 6"
+            />
+          </svg>
+        </button>
+      </div>
+    }
+  }
+</div>
